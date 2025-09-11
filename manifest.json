@@ -1,0 +1,109 @@
+{
+  "name": "Quantum Color Forge",
+  "short_name": "ColorForge",
+  "description": "منصة متطورة لتوليد وتحرير وإدارة لوحات الألوان",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1f2e",
+  "theme_color": "#5e72e4",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["design", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "assets/images/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "assets/images/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "assets/images/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "assets/images/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "assets/images/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "assets/images/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "assets/images/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "assets/images/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/images/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "الواجهة الرئيسية لـ Quantum Color Forge"
+    },
+    {
+      "src": "assets/images/screenshot-narrow.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "واجهة الهاتف المحمول"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "مولد جديد",
+      "short_name": "مولد",
+      "description": "إنشاء لوحة ألوان جديدة",
+      "url": "/pages/generator.html",
+      "icons": [
+        {
+          "src": "assets/images/shortcut-generator.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "المشاريع",
+      "short_name": "مشاريع",
+      "description": "عرض المشاريع المحفوظة",
+      "url": "/pages/projects.html",
+      "icons": [
+        {
+          "src": "assets/images/shortcut-projects.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
+

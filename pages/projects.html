@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المشاريع - Quantum Color Forge</title>
+    <meta name="description" content="إدارة وعرض مشاريع لوحات الألوان المحفوظة">
+    
+    <!-- External Resources -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    
+    <style>
+        .projects-container {
+            grid-area: main;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .projects-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .projects-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .action-btn.secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .project-preview {
+            height: 120px;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .color-strip {
+            flex: 1;
+            transition: var(--transition);
+        }
+        
+        .color-strip:hover {
+            flex: 2;
+        }
+        
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.7));
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .project-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .project-action {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .project-action:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .project-info {
+            padding: 1.5rem;
+        }
+        
+        .project-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .project-harmony {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .project-stats {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .search-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            outline: none;
+            transition: var(--transition);
+        }
+        
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(94, 114, 228, 0.25);
+        }
+        
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            outline: none;
+            cursor: pointer;
+        }
+        
+        .sort-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .sort-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .sort-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .projects-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .projects-actions {
+                justify-content: center;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="../index.html" ><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="../pages/projects.html" class="active"><i class="fas fa-project-diagram"></i> المشاريع</a></li>
+                <li><a href="../pages/generator.html" ><i class="fas fa-magic"></i> المولد</a></li>
+                <li><a href="../pages/export.html" ><i class="fas fa-file-export"></i> التصدير</a></li>
+                <li><a href="../pages/settings.html" ><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <header class="glass panel-3d">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <main class="projects-container">
+            <div class="projects-header">
+                <h1 class="projects-title">مشاريع لوحات الألوان</h1>
+                <div class="projects-actions">
+                    <button class="action-btn" id="new-project">
+                        <i class="fas fa-plus"></i>
+                        مشروع جديد
+                    </button>
+                    <button class="action-btn secondary" id="import-project">
+                        <i class="fas fa-upload"></i>
+                        استيراد مشروع
+                    </button>
+                    <button class="action-btn secondary" id="export-all">
+                        <i class="fas fa-download"></i>
+                        تصدير الكل
+                    </button>
+                </div>
+            </div>
+            
+            <div class="search-filter">
+                <input type="text" class="search-input" placeholder="البحث في المشاريع..." id="search-input">
+                <select class="filter-select" id="harmony-filter">
+                    <option value="">جميع الأنظمة</option>
+                    <option value="monochromatic">أحادي اللون</option>
+                    <option value="analogous">متشابه</option>
+                    <option value="complementary">مكمل</option>
+                    <option value="triadic">ثلاثي</option>
+                    <option value="tetradic">رباعي</option>
+                    <option value="compound">مركب</option>
+                </select>
+                <div class="sort-options">
+                    <button class="sort-btn active" data-sort="date">التاريخ</button>
+                    <button class="sort-btn" data-sort="name">الاسم</button>
+                    <button class="sort-btn" data-sort="colors">الألوان</button>
+                </div>
+            </div>
+            
+            <div class="projects-grid" id="projects-grid">
+                <!-- Projects will be loaded here -->
+            </div>
+            
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+                <h3>لا توجد مشاريع بعد</h3>
+                <p>ابدأ بإنشاء مشروع جديد لحفظ لوحات الألوان المفضلة لديك</p>
+                <button class="action-btn" onclick="document.getElementById('new-project').click()">
+                    <i class="fas fa-plus"></i>
+                    إنشاء مشروع جديد
+                </button>
+            </div>
+        </main>
+
+        <footer class="glass">
+            <div class="footer-links">
+                <a href="../docs/guide.html"><i class="fas fa-book"></i> الدليل</a>
+                <a href="../docs/tutorials.html"><i class="fas fa-graduation-cap"></i> التعليمات</a>
+                <a href="../docs/privacy.html"><i class="fas fa-shield-alt"></i> الخصوصية</a>
+                <a href="../docs/contact.html"><i class="fas fa-envelope"></i> التواصل</a>
+            </div>
+            <p>جميع الحقوق محفوظة © 2023 Alqudimi Technology. تم تطويره بشغف لإنشاء تجارب ألوان استثنائية.</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/color-state.js"></script>
+    <script src="../assets/js/color-utils.js"></script>
+    <script>
+        class ProjectsManager {
+            constructor() {
+                this.projects = [];
+                this.filteredProjects = [];
+                this.currentSort = 'date';
+                this.currentFilter = '';
+                this.searchTerm = '';
+                
+                this.init();
+            }
+            
+            async init() {
+                await this.loadProjects();
+                this.setupEventListeners();
+                this.renderProjects();
+            }
+            
+            async loadProjects() {
+                // Load from IndexedDB
+                try {
+                    const db = await this.openDB();
+                    const transaction = db.transaction(['palettes'], 'readonly');
+                    const store = transaction.objectStore('palettes');
+                    const request = store.getAll();
+                    
+                    request.onsuccess = (event) => {
+                        this.projects = event.target.result || [];
+                        this.applyFilters();
+                        this.renderProjects();
+                    };
+                } catch (error) {
+                    console.error('Failed to load projects:', error);
+                    this.loadSampleProjects();
+                }
+            }
+            
+            loadSampleProjects() {
+                // Sample projects for demonstration
+                this.projects = [
+                    {
+                        id: 1,
+                        name: 'لوحة الغروب الدافئة',
+                        colors: [
+                            { hex: '#FF6B35', name: 'برتقالي دافئ' },
+                            { hex: '#F7931E', name: 'أصفر ذهبي' },
+                            { hex: '#FFD23F', name: 'أصفر مشرق' },
+                            { hex: '#EE4B2B', name: 'أحمر ناري' },
+                            { hex: '#C21807', name: 'أحمر داكن' }
+                        ],
+                        harmony: 'analogous',
+                        created: new Date('2023-10-15'),
+                        modified: new Date('2023-10-20'),
+                        tags: ['دافئ', 'غروب', 'طبيعي']
+                    },
+                    {
+                        id: 2,
+                        name: 'لوحة المحيط الهادئ',
+                        colors: [
+                            { hex: '#0077BE', name: 'أزرق محيطي' },
+                            { hex: '#00A8CC', name: 'سماوي فاتح' },
+                            { hex: '#7FDBFF', name: 'أزرق باهت' },
+                            { hex: '#001F3F', name: 'أزرق داكن' },
+                            { hex: '#39CCCC', name: 'تركوازي' }
+                        ],
+                        harmony: 'monochromatic',
+                        created: new Date('2023-10-10'),
+                        modified: new Date('2023-10-18'),
+                        tags: ['بارد', 'محيط', 'هادئ']
+                    },
+                    {
+                        id: 3,
+                        name: 'لوحة الربيع المنعش',
+                        colors: [
+                            { hex: '#2ECC40', name: 'أخضر طبيعي' },
+                            { hex: '#01FF70', name: 'أخضر نيون' },
+                            { hex: '#3D9970', name: 'أخضر زيتوني' },
+                            { hex: '#FFDC00', name: 'أصفر مشمس' },
+                            { hex: '#FF851B', name: 'برتقالي مرح' }
+                        ],
+                        harmony: 'triadic',
+                        created: new Date('2023-10-05'),
+                        modified: new Date('2023-10-15'),
+                        tags: ['ربيع', 'طبيعي', 'منعش']
+                    }
+                ];
+                
+                this.applyFilters();
+                this.renderProjects();
+            }
+            
+            openDB() {
+                return new Promise((resolve, reject) => {
+                    const request = indexedDB.open('QuantumColorForgeDB', 1);
+                    request.onerror = () => reject(request.error);
+                    request.onsuccess = () => resolve(request.result);
+                });
+            }
+            
+            setupEventListeners() {
+                // Search input
+                document.getElementById('search-input').addEventListener('input', (e) => {
+                    this.searchTerm = e.target.value.toLowerCase();
+                    this.applyFilters();
+                    this.renderProjects();
+                });
+                
+                // Harmony filter
+                document.getElementById('harmony-filter').addEventListener('change', (e) => {
+                    this.currentFilter = e.target.value;
+                    this.applyFilters();
+                    this.renderProjects();
+                });
+                
+                // Sort buttons
+                document.querySelectorAll('.sort-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.currentSort = e.target.dataset.sort;
+                        this.applyFilters();
+                        this.renderProjects();
+                    });
+                });
+                
+                // Action buttons
+                document.getElementById('new-project').addEventListener('click', () => {
+                    window.location.href = '../index.html';
+                });
+                
+                document.getElementById('import-project').addEventListener('click', () => {
+                    this.importProject();
+                });
+                
+                document.getElementById('export-all').addEventListener('click', () => {
+                    this.exportAllProjects();
+                });
+            }
+            
+            applyFilters() {
+                this.filteredProjects = this.projects.filter(project => {
+                    // Search filter
+                    if (this.searchTerm && !project.name.toLowerCase().includes(this.searchTerm)) {
+                        return false;
+                    }
+                    
+                    // Harmony filter
+                    if (this.currentFilter && project.harmony !== this.currentFilter) {
+                        return false;
+                    }
+                    
+                    return true;
+                });
+                
+                // Sort
+                this.filteredProjects.sort((a, b) => {
+                    switch (this.currentSort) {
+                        case 'name':
+                            return a.name.localeCompare(b.name, 'ar');
+                        case 'colors':
+                            return b.colors.length - a.colors.length;
+                        case 'date':
+                        default:
+                            return new Date(b.created) - new Date(a.created);
+                    }
+                });
+            }
+            
+            renderProjects() {
+                const grid = document.getElementById('projects-grid');
+                const emptyState = document.getElementById('empty-state');
+                
+                if (this.filteredProjects.length === 0) {
+                    grid.style.display = 'none';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+                
+                grid.style.display = 'grid';
+                emptyState.style.display = 'none';
+                
+                grid.innerHTML = this.filteredProjects.map(project => this.createProjectCard(project)).join('');
+                
+                // Add event listeners to project cards
+                this.setupProjectCardListeners();
+            }
+            
+            createProjectCard(project) {
+                const harmonyNames = {
+                    monochromatic: 'أحادي اللون',
+                    analogous: 'متشابه',
+                    complementary: 'مكمل',
+                    triadic: 'ثلاثي',
+                    tetradic: 'رباعي',
+                    compound: 'مركب'
+                };
+                
+                return `
+                    <div class="project-card" data-project-id="${project.id}">
+                        <div class="project-preview">
+                            ${project.colors.map(color => `
+                                <div class="color-strip" style="background-color: ${color.hex}"></div>
+                            `).join('')}
+                            <div class="project-overlay">
+                                <div class="project-actions">
+                                    <button class="project-action" data-action="view" title="عرض">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="project-action" data-action="edit" title="تعديل">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="project-action" data-action="duplicate" title="نسخ">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="project-action" data-action="export" title="تصدير">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="project-action" data-action="delete" title="حذف">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-name">${project.name}</div>
+                            <div class="project-meta">
+                                <span class="project-harmony">${harmonyNames[project.harmony] || project.harmony}</span>
+                                <span>${new Date(project.created).toLocaleDateString('ar')}</span>
+                            </div>
+                            <div class="project-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-palette"></i>
+                                    <span>${project.colors.length} لون</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>${this.getTimeAgo(project.modified)}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            setupProjectCardListeners() {
+                document.querySelectorAll('.project-action').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const action = e.target.closest('.project-action').dataset.action;
+                        const projectId = parseInt(e.target.closest('.project-card').dataset.projectId);
+                        this.handleProjectAction(action, projectId);
+                    });
+                });
+                
+                document.querySelectorAll('.project-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const projectId = parseInt(card.dataset.projectId);
+                        this.viewProject(projectId);
+                    });
+                });
+            }
+            
+            handleProjectAction(action, projectId) {
+                const project = this.projects.find(p => p.id === projectId);
+                if (!project) return;
+                
+                switch (action) {
+                    case 'view':
+                        this.viewProject(projectId);
+                        break;
+                    case 'edit':
+                        this.editProject(projectId);
+                        break;
+                    case 'duplicate':
+                        this.duplicateProject(projectId);
+                        break;
+                    case 'export':
+                        this.exportProject(projectId);
+                        break;
+                    case 'delete':
+                        this.deleteProject(projectId);
+                        break;
+                }
+            }
+            
+            viewProject(projectId) {
+                const project = this.projects.find(p => p.id === projectId);
+                if (project) {
+                    // Store project data and redirect to main page
+                    localStorage.setItem('loadProject', JSON.stringify(project));
+                    window.location.href = '../index.html';
+                }
+            }
+            
+            editProject(projectId) {
+                this.viewProject(projectId);
+            }
+            
+            duplicateProject(projectId) {
+                const project = this.projects.find(p => p.id === projectId);
+                if (project) {
+                    const duplicate = {
+                        ...project,
+                        id: Date.now(),
+                        name: `${project.name} (نسخة)`,
+                        created: new Date(),
+                        modified: new Date()
+                    };
+                    
+                    this.projects.unshift(duplicate);
+                    this.applyFilters();
+                    this.renderProjects();
+                    this.showNotification('تم نسخ المشروع بنجاح');
+                }
+            }
+            
+            exportProject(projectId) {
+                const project = this.projects.find(p => p.id === projectId);
+                if (project) {
+                    const exportData = JSON.stringify(project, null, 2);
+                    this.downloadFile(exportData, `${project.name}.json`);
+                    this.showNotification('تم تصدير المشروع بنجاح');
+                }
+            }
+            
+            deleteProject(projectId) {
+                if (confirm('هل أنت متأكد من حذف هذا المشروع؟')) {
+                    this.projects = this.projects.filter(p => p.id !== projectId);
+                    this.applyFilters();
+                    this.renderProjects();
+                    this.showNotification('تم حذف المشروع');
+                }
+            }
+            
+            importProject() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            try {
+                                const project = JSON.parse(e.target.result);
+                                project.id = Date.now();
+                                project.created = new Date();
+                                project.modified = new Date();
+                                
+                                this.projects.unshift(project);
+                                this.applyFilters();
+                                this.renderProjects();
+                                this.showNotification('تم استيراد المشروع بنجاح');
+                            } catch (error) {
+                                this.showNotification('فشل في استيراد المشروع', 'error');
+                            }
+                        };
+                        reader.readAsText(file);
+                    }
+                };
+                input.click();
+            }
+            
+            exportAllProjects() {
+                const exportData = JSON.stringify(this.projects, null, 2);
+                this.downloadFile(exportData, 'quantum-color-forge-projects.json');
+                this.showNotification('تم تصدير جميع المشاريع');
+            }
+            
+            downloadFile(content, filename) {
+                const blob = new Blob([content], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                link.click();
+                URL.revokeObjectURL(url);
+            }
+            
+            getTimeAgo(date) {
+                const now = new Date();
+                const diff = now - new Date(date);
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                
+                if (days === 0) return 'اليوم';
+                if (days === 1) return 'أمس';
+                if (days < 7) return `منذ ${days} أيام`;
+                if (days < 30) return `منذ ${Math.floor(days / 7)} أسابيع`;
+                return `منذ ${Math.floor(days / 30)} شهور`;
+            }
+            
+            showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 3000);
+            }
+        }
+        
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            new ProjectsManager();
+        });
+    </script>
+</body>
+</html>
+

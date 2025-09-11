@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المولد المتقدم - Quantum Color Forge</title>
+    <meta name="description" content="مولد ألوان متقدم بالذكاء الاصطناعي وأدوات احترافية">
+    
+    <!-- External Resources -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    
+    <style>
+        .generator-container {
+            grid-area: main;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .generator-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .generator-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .generator-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .generator-modes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .mode-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mode-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .mode-card.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--glass-bg), rgba(94, 114, 228, 0.1));
+        }
+        
+        .mode-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .mode-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .mode-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .generator-controls {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .control-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .ai-controls {
+            display: none;
+        }
+        
+        .ai-controls.active {
+            display: block;
+        }
+        
+        .emotion-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        
+        .emotion-btn {
+            padding: 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .emotion-btn:hover {
+            background: var(--bg-secondary);
+            transform: translateY(-2px);
+        }
+        
+        .emotion-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .color-wheel {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                hsl(0, 100%, 50%),
+                hsl(60, 100%, 50%),
+                hsl(120, 100%, 50%),
+                hsl(180, 100%, 50%),
+                hsl(240, 100%, 50%),
+                hsl(300, 100%, 50%),
+                hsl(360, 100%, 50%)
+            );
+            margin: 0 auto;
+            position: relative;
+            cursor: crosshair;
+        }
+        
+        .color-picker-dot {
+            width: 20px;
+            height: 20px;
+            border: 3px solid white;
+            border-radius: 50%;
+            position: absolute;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+        }
+        
+        .image-upload {
+            border: 2px dashed var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .image-upload:hover {
+            border-color: var(--primary);
+            background: rgba(94, 114, 228, 0.05);
+        }
+        
+        .image-upload.dragover {
+            border-color: var(--primary);
+            background: rgba(94, 114, 228, 0.1);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .generate-section {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .generate-btn {
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--border-radius);
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .generate-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .generate-btn:hover::before {
+            left: 100%;
+        }
+        
+        .advanced-options {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .options-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+        
+        .options-content {
+            display: none;
+        }
+        
+        .options-content.active {
+            display: block;
+        }
+        
+        .option-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .option-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .slider {
+            flex: 1;
+        }
+        
+        .slider-value {
+            min-width: 60px;
+            text-align: center;
+            font-family: 'Fira Code', monospace;
+            color: var(--text-secondary);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .results-section {
+            margin-top: 3rem;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .results-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .results-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .generator-title {
+                font-size: 2rem;
+            }
+            
+            .generator-modes {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .emotion-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .color-wheel {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="../index.html" ><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="../pages/projects.html" ><i class="fas fa-project-diagram"></i> المشاريع</a></li>
+                <li><a href="../pages/generator.html" class="active"><i class="fas fa-magic"></i> المولد</a></li>
+                <li><a href="../pages/export.html" ><i class="fas fa-file-export"></i> التصدير</a></li>
+                <li><a href="../pages/settings.html" ><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <header class="glass panel-3d">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <main class="generator-container">
+            <div class="generator-header">
+                <h1 class="generator-title">المولد المتقدم للألوان</h1>
+                <p class="generator-subtitle">
+                    استخدم أحدث تقنيات الذكاء الاصطناعي وأدوات التصميم المتقدمة لإنشاء لوحات ألوان استثنائية
+                </p>
+            </div>
+            
+            <div class="generator-modes">
+                <div class="mode-card active" data-mode="ai">
+                    <div class="mode-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="mode-title">الذكاء الاصطناعي</h3>
+                    <p class="mode-description">
+                        توليد ألوان ذكي بناءً على المشاعر والحالة المزاجية المطلوبة
+                    </p>
+                </div>
+                
+                <div class="mode-card" data-mode="wheel">
+                    <div class="mode-icon">
+                        <i class="fas fa-circle-notch"></i>
+                    </div>
+                    <h3 class="mode-title">عجلة الألوان</h3>
+                    <p class="mode-description">
+                        اختيار دقيق للألوان باستخدام عجلة الألوان التفاعلية
+                    </p>
+                </div>
+                
+                <div class="mode-card" data-mode="image">
+                    <div class="mode-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <h3 class="mode-title">من الصورة</h3>
+                    <p class="mode-description">
+                        استخراج لوحة ألوان من صورة موجودة بتقنيات متقدمة
+                    </p>
+                </div>
+                
+                <div class="mode-card" data-mode="trend">
+                    <div class="mode-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="mode-title">الألوان الرائجة</h3>
+                    <p class="mode-description">
+                        اكتشف أحدث اتجاهات الألوان في عالم التصميم
+                    </p>
+                </div>
+            </div>
+            
+            <div class="generator-controls">
+                <div class="controls-grid">
+                    <!-- AI Controls -->
+                    <div class="control-section ai-controls active">
+                        <h3 class="section-title">
+                            <i class="fas fa-brain"></i>
+                            إعدادات الذكاء الاصطناعي
+                        </h3>
+                        
+                        <div class="option-group">
+                            <label class="option-label">اختر المشاعر المطلوبة:</label>
+                            <div class="emotion-grid">
+                                <button class="emotion-btn active" data-emotion="calm">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>هادئ</span>
+                                </button>
+                                <button class="emotion-btn" data-emotion="energetic">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>نشيط</span>
+                                </button>
+                                <button class="emotion-btn" data-emotion="happy">
+                                    <i class="fas fa-smile"></i>
+                                    <span>سعيد</span>
+                                </button>
+                                <button class="emotion-btn" data-emotion="professional">
+                                    <i class="fas fa-briefcase"></i>
+                                    <span>مهني</span>
+                                </button>
+                                <button class="emotion-btn" data-emotion="creative">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>إبداعي</span>
+                                </button>
+                                <button class="emotion-btn" data-emotion="nature">
+                                    <i class="fas fa-tree"></i>
+                                    <span>طبيعي</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label class="option-label">عدد الألوان:</label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="color-count" min="3" max="10" value="5">
+                                <span class="slider-value" id="color-count-value">5</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Color Wheel Controls -->
+                    <div class="control-section wheel-controls">
+                        <h3 class="section-title">
+                            <i class="fas fa-palette"></i>
+                            عجلة الألوان
+                        </h3>
+                        
+                        <div class="color-wheel" id="color-wheel">
+                            <div class="color-picker-dot" id="picker-dot"></div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label class="option-label">نظام الألوان:</label>
+                            <select class="filter-select" id="harmony-type">
+                                <option value="monochromatic">أحادي اللون</option>
+                                <option value="analogous">متشابه</option>
+                                <option value="complementary">مكمل</option>
+                                <option value="triadic">ثلاثي</option>
+                                <option value="tetradic">رباعي</option>
+                                <option value="compound">مركب</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Image Upload Controls -->
+                    <div class="control-section image-controls">
+                        <h3 class="section-title">
+                            <i class="fas fa-upload"></i>
+                            رفع الصورة
+                        </h3>
+                        
+                        <div class="image-upload" id="image-upload">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <p>اسحب الصورة هنا أو انقر للاختيار</p>
+                            <small>PNG, JPG, GIF حتى 10MB</small>
+                        </div>
+                        
+                        <input type="file" id="image-input" accept="image/*" style="display: none;">
+                        
+                        <div class="option-group">
+                            <label class="option-label">طريقة الاستخراج:</label>
+                            <select class="filter-select" id="extraction-method">
+                                <option value="dominant">الألوان المهيمنة</option>
+                                <option value="vibrant">الألوان النابضة</option>
+                                <option value="muted">الألوان الهادئة</option>
+                                <option value="all">جميع الألوان</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="generate-section">
+                <button class="generate-btn" id="generate-palette">
+                    <i class="fas fa-magic"></i>
+                    توليد لوحة الألوان
+                </button>
+            </div>
+            
+            <div class="advanced-options">
+                <div class="options-toggle" id="options-toggle">
+                    <h3>خيارات متقدمة</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                
+                <div class="options-content" id="options-content">
+                    <div class="controls-grid">
+                        <div class="option-group">
+                            <label class="option-label">درجة التشبع:</label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="saturation-range" min="0" max="100" value="70">
+                                <span class="slider-value" id="saturation-value">70%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label class="option-label">درجة الإضاءة:</label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="lightness-range" min="0" max="100" value="50">
+                                <span class="slider-value" id="lightness-value">50%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label class="option-label">التنوع:</label>
+                            <div class="slider-container">
+                                <input type="range" class="slider" id="variety-range" min="0" max="100" value="50">
+                                <span class="slider-value" id="variety-value">50%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <label class="option-label">خيارات إضافية:</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="include-neutrals">
+                                    <span>تضمين ألوان محايدة</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="accessibility-check">
+                                    <span>فحص إمكانية الوصول</span>
+                                </label>
+                                <label class="checkbox-item">
+                                    <input type="checkbox" id="unique-colors">
+                                    <span>ألوان فريدة فقط</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-section" id="results-section" style="display: none;">
+                <div class="results-header">
+                    <h3 class="results-title">النتائج المولدة</h3>
+                    <div class="results-actions">
+                        <button class="action-btn" id="save-result">
+                            <i class="fas fa-save"></i>
+                            حفظ
+                        </button>
+                        <button class="action-btn" id="export-result">
+                            <i class="fas fa-download"></i>
+                            تصدير
+                        </button>
+                        <button class="action-btn" id="regenerate">
+                            <i class="fas fa-redo"></i>
+                            إعادة توليد
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="palette-container" id="generated-palette">
+                    <!-- Generated palette will appear here -->
+                </div>
+            </div>
+        </main>
+
+        <footer class="glass">
+            <div class="footer-links">
+                <a href="../docs/guide.html"><i class="fas fa-book"></i> الدليل</a>
+                <a href="../docs/tutorials.html"><i class="fas fa-graduation-cap"></i> التعليمات</a>
+                <a href="../docs/privacy.html"><i class="fas fa-shield-alt"></i> الخصوصية</a>
+                <a href="../docs/contact.html"><i class="fas fa-envelope"></i> التواصل</a>
+            </div>
+            <p>جميع الحقوق محفوظة © 2023 Alqudimi Technology. تم تطويره بشغف لإنشاء تجارب ألوان استثنائية.</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/color-state.js"></script>
+    <script src="../assets/js/color-utils.js"></script>
+    <script>
+        class AdvancedGenerator {
+            constructor() {
+                this.currentMode = 'ai';
+                this.selectedEmotion = 'calm';
+                this.generatedPalette = [];
+                
+                this.init();
+            }
+            
+            init() {
+                this.setupEventListeners();
+                this.setupColorWheel();
+                this.setupImageUpload();
+                this.updateSliderValues();
+            }
+            
+            setupEventListeners() {
+                // Mode selection
+                document.querySelectorAll('.mode-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
+                        e.currentTarget.classList.add('active');
+                        this.currentMode = e.currentTarget.dataset.mode;
+                        this.updateControlsVisibility();
+                    });
+                });
+                
+                // Emotion selection
+                document.querySelectorAll('.emotion-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.emotion-btn').forEach(b => b.classList.remove('active'));
+                        e.currentTarget.classList.add('active');
+                        this.selectedEmotion = e.currentTarget.dataset.emotion;
+                    });
+                });
+                
+                // Generate button
+                document.getElementById('generate-palette').addEventListener('click', () => {
+                    this.generatePalette();
+                });
+                
+                // Advanced options toggle
+                document.getElementById('options-toggle').addEventListener('click', () => {
+                    const content = document.getElementById('options-content');
+                    const icon = document.querySelector('#options-toggle i');
+                    
+                    content.classList.toggle('active');
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+                });
+                
+                // Slider updates
+                this.setupSliderListeners();
+                
+                // Result actions
+                document.getElementById('save-result').addEventListener('click', () => {
+                    this.savePalette();
+                });
+                
+                document.getElementById('export-result').addEventListener('click', () => {
+                    this.exportPalette();
+                });
+                
+                document.getElementById('regenerate').addEventListener('click', () => {
+                    this.generatePalette();
+                });
+            }
+            
+            setupSliderListeners() {
+                const sliders = [
+                    { id: 'color-count', valueId: 'color-count-value', suffix: '' },
+                    { id: 'saturation-range', valueId: 'saturation-value', suffix: '%' },
+                    { id: 'lightness-range', valueId: 'lightness-value', suffix: '%' },
+                    { id: 'variety-range', valueId: 'variety-value', suffix: '%' }
+                ];
+                
+                sliders.forEach(({ id, valueId, suffix }) => {
+                    const slider = document.getElementById(id);
+                    const valueDisplay = document.getElementById(valueId);
+                    
+                    if (slider && valueDisplay) {
+                        slider.addEventListener('input', () => {
+                            valueDisplay.textContent = slider.value + suffix;
+                        });
+                    }
+                });
+            }
+            
+            updateSliderValues() {
+                document.getElementById('color-count-value').textContent = '5';
+                document.getElementById('saturation-value').textContent = '70%';
+                document.getElementById('lightness-value').textContent = '50%';
+                document.getElementById('variety-value').textContent = '50%';
+            }
+            
+            setupColorWheel() {
+                const wheel = document.getElementById('color-wheel');
+                const dot = document.getElementById('picker-dot');
+                
+                wheel.addEventListener('click', (e) => {
+                    const rect = wheel.getBoundingClientRect();
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const x = e.clientX - rect.left - centerX;
+                    const y = e.clientY - rect.top - centerY;
+                    
+                    const angle = Math.atan2(y, x) * 180 / Math.PI;
+                    const hue = (angle + 360) % 360;
+                    
+                    const distance = Math.sqrt(x * x + y * y);
+                    const maxDistance = Math.min(centerX, centerY);
+                    const saturation = Math.min(distance / maxDistance * 100, 100);
+                    
+                    // Update dot position
+                    const dotX = centerX + Math.cos(angle * Math.PI / 180) * distance;
+                    const dotY = centerY + Math.sin(angle * Math.PI / 180) * distance;
+                    
+                    dot.style.left = dotX + 'px';
+                    dot.style.top = dotY + 'px';
+                    dot.style.backgroundColor = `hsl(${hue}, ${saturation}%, 50%)`;
+                    
+                    this.selectedColor = { h: hue, s: saturation, l: 50 };
+                });
+            }
+            
+            setupImageUpload() {
+                const uploadArea = document.getElementById('image-upload');
+                const fileInput = document.getElementById('image-input');
+                
+                uploadArea.addEventListener('click', () => {
+                    fileInput.click();
+                });
+                
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.add('dragover');
+                });
+                
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.classList.remove('dragover');
+                });
+                
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.remove('dragover');
+                    
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        this.handleImageFile(files[0]);
+                    }
+                });
+                
+                fileInput.addEventListener('change', (e) => {
+                    if (e.target.files.length > 0) {
+                        this.handleImageFile(e.target.files[0]);
+                    }
+                });
+            }
+            
+            handleImageFile(file) {
+                if (!file.type.startsWith('image/')) {
+                    this.showNotification('يرجى اختيار ملف صورة صالح', 'error');
+                    return;
+                }
+                
+                if (file.size > 10 * 1024 * 1024) {
+                    this.showNotification('حجم الملف كبير جداً (الحد الأقصى 10MB)', 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    this.extractColorsFromImage(e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            extractColorsFromImage(imageSrc) {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    
+                    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const colors = this.analyzeImageColors(imageData);
+                    
+                    this.generatedPalette = colors;
+                    this.displayResults();
+                };
+                img.src = imageSrc;
+            }
+            
+            analyzeImageColors(imageData) {
+                const data = imageData.data;
+                const colorMap = new Map();
+                
+                // Sample every 10th pixel for performance
+                for (let i = 0; i < data.length; i += 40) {
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+                    const a = data[i + 3];
+                    
+                    if (a < 128) continue; // Skip transparent pixels
+                    
+                    const key = `${Math.floor(r/10)*10},${Math.floor(g/10)*10},${Math.floor(b/10)*10}`;
+                    colorMap.set(key, (colorMap.get(key) || 0) + 1);
+                }
+                
+                // Sort by frequency and take top colors
+                const sortedColors = Array.from(colorMap.entries())
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 8)
+                    .map(([key, count]) => {
+                        const [r, g, b] = key.split(',').map(Number);
+                        const hsl = ColorUtils.rgbToHsl(r, g, b);
+                        return {
+                            h: hsl.h,
+                            s: hsl.s,
+                            l: hsl.l,
+                            hex: ColorUtils.rgbToHex(r, g, b),
+                            rgb: { r, g, b },
+                            name: ColorUtils.getColorName({ r, g, b }),
+                            frequency: count
+                        };
+                    });
+                
+                return sortedColors;
+            }
+            
+            updateControlsVisibility() {
+                const aiControls = document.querySelector('.ai-controls');
+                
+                if (this.currentMode === 'ai') {
+                    aiControls.classList.add('active');
+                } else {
+                    aiControls.classList.remove('active');
+                }
+            }
+            
+            generatePalette() {
+                this.showLoading();
+                
+                setTimeout(() => {
+                    switch (this.currentMode) {
+                        case 'ai':
+                            this.generateAIPalette();
+                            break;
+                        case 'wheel':
+                            this.generateWheelPalette();
+                            break;
+                        case 'trend':
+                            this.generateTrendPalette();
+                            break;
+                        default:
+                            this.generateAIPalette();
+                    }
+                    
+                    this.hideLoading();
+                    this.displayResults();
+                }, 1500);
+            }
+            
+            generateAIPalette() {
+                const colorCount = parseInt(document.getElementById('color-count').value);
+                const saturationRange = parseInt(document.getElementById('saturation-range').value);
+                const lightnessRange = parseInt(document.getElementById('lightness-range').value);
+                const variety = parseInt(document.getElementById('variety-range').value);
+                
+                const emotions = {
+                    calm: { baseHue: 220, satRange: [40, 70], lightRange: [50, 80] },
+                    energetic: { baseHue: 0, satRange: [70, 90], lightRange: [40, 70] },
+                    happy: { baseHue: 50, satRange: [80, 95], lightRange: [60, 85] },
+                    professional: { baseHue: 200, satRange: [50, 80], lightRange: [40, 70] },
+                    creative: { baseHue: 280, satRange: [60, 90], lightRange: [45, 75] },
+                    nature: { baseHue: 120, satRange: [50, 80], lightRange: [40, 70] }
+                };
+                
+                const config = emotions[this.selectedEmotion];
+                const colors = [];
+                
+                for (let i = 0; i < colorCount; i++) {
+                    const hueVariation = (variety / 100) * 60;
+                    const h = (config.baseHue + (Math.random() - 0.5) * hueVariation + 360) % 360;
+                    const s = config.satRange[0] + Math.random() * (config.satRange[1] - config.satRange[0]);
+                    const l = config.lightRange[0] + Math.random() * (config.lightRange[1] - config.lightRange[0]);
+                    
+                    colors.push({
+                        h: Math.round(h),
+                        s: Math.round(s),
+                        l: Math.round(l),
+                        hex: ColorUtils.formatColor({ h, s, l }, 'hex'),
+                        rgb: ColorUtils.hslToRgb(h, s, l),
+                        name: `${this.selectedEmotion} ${i + 1}`
+                    });
+                }
+                
+                this.generatedPalette = colors;
+            }
+            
+            generateWheelPalette() {
+                const baseColor = this.selectedColor || { h: 220, s: 70, l: 50 };
+                const harmonyType = document.getElementById('harmony-type').value;
+                
+                switch (harmonyType) {
+                    case 'monochromatic':
+                        this.generatedPalette = ColorUtils.generateMonochromatic(baseColor);
+                        break;
+                    case 'analogous':
+                        this.generatedPalette = ColorUtils.generateAnalogous(baseColor);
+                        break;
+                    case 'complementary':
+                        this.generatedPalette = ColorUtils.generateComplementary(baseColor);
+                        break;
+                    case 'triadic':
+                        this.generatedPalette = ColorUtils.generateTriadic(baseColor);
+                        break;
+                    default:
+                        this.generatedPalette = ColorUtils.generateMonochromatic(baseColor);
+                }
+                
+                // Add hex and rgb values
+                this.generatedPalette = this.generatedPalette.map(color => ({
+                    ...color,
+                    hex: ColorUtils.formatColor(color, 'hex'),
+                    rgb: ColorUtils.hslToRgb(color.h, color.s, color.l)
+                }));
+            }
+            
+            generateTrendPalette() {
+                // Trending color palettes for 2023-2024
+                const trendPalettes = [
+                    [
+                        { h: 15, s: 85, l: 65, name: 'Peach Fuzz' },
+                        { h: 45, s: 90, l: 70, name: 'Warm Honey' },
+                        { h: 25, s: 80, l: 60, name: 'Coral Sunset' },
+                        { h: 35, s: 75, l: 55, name: 'Terracotta' },
+                        { h: 10, s: 70, l: 50, name: 'Rust Orange' }
+                    ],
+                    [
+                        { h: 260, s: 60, l: 70, name: 'Digital Lavender' },
+                        { h: 280, s: 55, l: 65, name: 'Cyber Grape' },
+                        { h: 240, s: 65, l: 75, name: 'Virtual Violet' },
+                        { h: 300, s: 50, l: 60, name: 'Tech Purple' },
+                        { h: 220, s: 70, l: 55, name: 'Electric Blue' }
+                    ],
+                    [
+                        { h: 140, s: 45, l: 55, name: 'Forest Biome' },
+                        { h: 120, s: 50, l: 60, name: 'Sage Green' },
+                        { h: 160, s: 40, l: 50, name: 'Moss Stone' },
+                        { h: 100, s: 55, l: 65, name: 'Lime Zest' },
+                        { h: 180, s: 35, l: 45, name: 'Ocean Depth' }
+                    ]
+                ];
+                
+                const selectedPalette = trendPalettes[Math.floor(Math.random() * trendPalettes.length)];
+                
+                this.generatedPalette = selectedPalette.map(color => ({
+                    ...color,
+                    hex: ColorUtils.formatColor(color, 'hex'),
+                    rgb: ColorUtils.hslToRgb(color.h, color.s, color.l)
+                }));
+            }
+            
+            displayResults() {
+                const resultsSection = document.getElementById('results-section');
+                const paletteContainer = document.getElementById('generated-palette');
+                
+                resultsSection.style.display = 'block';
+                paletteContainer.innerHTML = '';
+                
+                this.generatedPalette.forEach((color, index) => {
+                    const colorCard = this.createColorCard(color, index);
+                    paletteContainer.appendChild(colorCard);
+                });
+                
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            createColorCard(color, index) {
+                const card = document.createElement('div');
+                card.className = 'color-card glass panel-3d';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                card.innerHTML = `
+                    <div class="color-preview" style="background-color: ${color.hex}">
+                        <div class="color-actions">
+                            <button class="color-btn" onclick="navigator.clipboard.writeText('${color.hex}')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="color-info">
+                        <div class="color-name">
+                            <i class="fas fa-palette"></i> ${color.name}
+                        </div>
+                        <div class="color-value">
+                            <span>${color.hex}</span>
+                            <button class="copy-btn" onclick="navigator.clipboard.writeText('${color.hex}')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                return card;
+            }
+            
+            showLoading() {
+                const btn = document.getElementById('generate-palette');
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري التوليد...';
+                btn.disabled = true;
+            }
+            
+            hideLoading() {
+                const btn = document.getElementById('generate-palette');
+                btn.innerHTML = '<i class="fas fa-magic"></i> توليد لوحة الألوان';
+                btn.disabled = false;
+            }
+            
+            savePalette() {
+                const name = prompt('اسم اللوحة:', `لوحة ${this.selectedEmotion} ${new Date().toLocaleDateString('ar')}`);
+                if (name) {
+                    // Save to localStorage or IndexedDB
+                    const palette = {
+                        id: Date.now(),
+                        name,
+                        colors: this.generatedPalette,
+                        created: new Date(),
+                        mode: this.currentMode,
+                        emotion: this.selectedEmotion
+                    };
+                    
+                    const saved = JSON.parse(localStorage.getItem('savedPalettes') || '[]');
+                    saved.unshift(palette);
+                    localStorage.setItem('savedPalettes', JSON.stringify(saved));
+                    
+                    this.showNotification('تم حفظ اللوحة بنجاح', 'success');
+                }
+            }
+            
+            exportPalette() {
+                const exportData = {
+                    name: `Generated Palette ${new Date().toISOString()}`,
+                    colors: this.generatedPalette,
+                    mode: this.currentMode,
+                    emotion: this.selectedEmotion,
+                    created: new Date().toISOString()
+                };
+                
+                const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `quantum-palette-${Date.now()}.json`;
+                link.click();
+                URL.revokeObjectURL(url);
+                
+                this.showNotification('تم تصدير اللوحة بنجاح', 'success');
+            }
+            
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 3000);
+            }
+        }
+        
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            new AdvancedGenerator();
+        });
+    </script>
+</body>
+</html>
+

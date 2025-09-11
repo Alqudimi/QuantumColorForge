@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التعليمات - Quantum Color Forge</title>
+    <meta name="description" content="دروس تفاعلية لتعلم استخدام Quantum Color Forge">
+    
+    <!-- External Resources -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    
+    <style>
+        .tutorials-container {
+            grid-area: main;
+            padding: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .tutorials-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .tutorials-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .tutorials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .tutorial-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .tutorial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .tutorial-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            color: white;
+            text-align: center;
+        }
+        
+        .tutorial-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tutorial-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tutorial-duration {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+        
+        .tutorial-content {
+            padding: 2rem;
+        }
+        
+        .tutorial-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tutorial-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tutorial-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .tutorial-features i {
+            color: var(--success);
+            font-size: 0.8rem;
+        }
+        
+        .tutorial-level {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .level-beginner {
+            background: rgba(45, 206, 137, 0.2);
+            color: var(--success);
+        }
+        
+        .level-intermediate {
+            background: rgba(251, 99, 64, 0.2);
+            color: var(--warning);
+        }
+        
+        .level-advanced {
+            background: rgba(245, 54, 92, 0.2);
+            color: var(--danger);
+        }
+        
+        .start-tutorial-btn {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: var(--border-radius);
+            background: var(--primary);
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .start-tutorial-btn:hover {
+            background: hsl(230, 75%, 58%);
+            transform: translateY(-2px);
+        }
+        
+        .video-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .video-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .video-card {
+            background: var(--bg-tertiary);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .video-thumbnail {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+        }
+        
+        .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .video-info {
+            padding: 1.5rem;
+        }
+        
+        .video-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .video-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .video-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .tutorials-title {
+                font-size: 2rem;
+            }
+            
+            .tutorials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="../index.html" ><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="../pages/projects.html" ><i class="fas fa-project-diagram"></i> المشاريع</a></li>
+                <li><a href="../pages/generator.html" ><i class="fas fa-magic"></i> المولد</a></li>
+                <li><a href="../pages/export.html" ><i class="fas fa-file-export"></i> التصدير</a></li>
+                <li><a href="../pages/settings.html" ><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <header class="glass panel-3d">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <main class="tutorials-container">
+            <div class="tutorials-header">
+                <h1 class="tutorials-title">التعليمات التفاعلية</h1>
+                <p>تعلم استخدام جميع ميزات Quantum Color Forge من خلال دروس تفاعلية مصممة خصيصاً للمبتدئين والمحترفين</p>
+            </div>
+            
+            <div class="tutorials-grid">
+                <div class="tutorial-card" data-tutorial="basics">
+                    <div class="tutorial-header">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-play-circle"></i>
+                        </div>
+                        <div class="tutorial-title">الأساسيات</div>
+                        <div class="tutorial-duration">15 دقيقة</div>
+                    </div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-level level-beginner">مبتدئ</div>
+                        <div class="tutorial-description">
+                            تعلم الأساسيات في إنشاء وتخصيص لوحات الألوان، وفهم واجهة التطبيق الرئيسية.
+                        </div>
+                        <ul class="tutorial-features">
+                            <li><i class="fas fa-check"></i> التعرف على واجهة التطبيق</li>
+                            <li><i class="fas fa-check"></i> إنشاء لوحة ألوان جديدة</li>
+                            <li><i class="fas fa-check"></i> تخصيص الألوان</li>
+                            <li><i class="fas fa-check"></i> حفظ وتصدير اللوحات</li>
+                        </ul>
+                        <button class="start-tutorial-btn">ابدأ الدرس</button>
+                    </div>
+                </div>
+                
+                <div class="tutorial-card" data-tutorial="color-theory">
+                    <div class="tutorial-header">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="tutorial-title">نظرية الألوان</div>
+                        <div class="tutorial-duration">25 دقيقة</div>
+                    </div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-level level-beginner">مبتدئ</div>
+                        <div class="tutorial-description">
+                            فهم عميق لنظرية الألوان وكيفية تطبيقها في إنشاء لوحات متناسقة وجميلة.
+                        </div>
+                        <ul class="tutorial-features">
+                            <li><i class="fas fa-check"></i> عجلة الألوان وخصائصها</li>
+                            <li><i class="fas fa-check"></i> أنظمة الألوان المختلفة</li>
+                            <li><i class="fas fa-check"></i> التباين والتناسق</li>
+                            <li><i class="fas fa-check"></i> علم نفس الألوان</li>
+                        </ul>
+                        <button class="start-tutorial-btn">ابدأ الدرس</button>
+                    </div>
+                </div>
+                
+                <div class="tutorial-card" data-tutorial="ai-generator">
+                    <div class="tutorial-header">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="tutorial-title">المولد بالذكاء الاصطناعي</div>
+                        <div class="tutorial-duration">20 دقيقة</div>
+                    </div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-level level-intermediate">متوسط</div>
+                        <div class="tutorial-description">
+                            استخدام تقنيات الذكاء الاصطناعي لتوليد لوحات ألوان بناءً على المشاعر والحالة المزاجية.
+                        </div>
+                        <ul class="tutorial-features">
+                            <li><i class="fas fa-check"></i> اختيار المشاعر المناسبة</li>
+                            <li><i class="fas fa-check"></i> تخصيص إعدادات الذكاء الاصطناعي</li>
+                            <li><i class="fas fa-check"></i> تحسين النتائج</li>
+                            <li><i class="fas fa-check"></i> حفظ الإعدادات المفضلة</li>
+                        </ul>
+                        <button class="start-tutorial-btn">ابدأ الدرس</button>
+                    </div>
+                </div>
+                
+                <div class="tutorial-card" data-tutorial="image-extraction">
+                    <div class="tutorial-header">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="tutorial-title">استخراج الألوان من الصور</div>
+                        <div class="tutorial-duration">18 دقيقة</div>
+                    </div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-level level-intermediate">متوسط</div>
+                        <div class="tutorial-description">
+                            تعلم كيفية استخراج لوحات ألوان جميلة من الصور الموجودة باستخدام تقنيات متقدمة.
+                        </div>
+                        <ul class="tutorial-features">
+                            <li><i class="fas fa-check"></i> رفع وتحليل الصور</li>
+                            <li><i class="fas fa-check"></i> طرق الاستخراج المختلفة</li>
+                            <li><i class="fas fa-check"></i> تحسين النتائج</li>
+                            <li><i class="fas fa-check"></i> تطبيق الألوان المستخرجة</li>
+                        </ul>
+                        <button class="start-tutorial-btn">ابدأ الدرس</button>
+                    </div>
+                </div>
+                
+                <div class="tutorial-card" data-tutorial="export-formats">
+                    <div class="tutorial-header">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-file-export"></i>
+                        </div>
+                        <div class="tutorial-title">التصدير والتكامل</div>
+                        <div class="tutorial-duration">22 دقيقة</div>
+                    </div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-level level-intermediate">متوسط</div>
+                        <div class="tutorial-description">
+                            تصدير لوحات الألوان بصيغ متعددة واستخدامها في مختلف التطبيقات والمنصات.
+                        </div>
+                        <ul class="tutorial-features">
+                            <li><i class="fas fa-check"></i> صيغ التصدير المختلفة</li>
+                            <li><i class="fas fa-check"></i> التكامل مع أدوات التصميم</li>
+                            <li><i class="fas fa-check"></i> استخدام في مشاريع الويب</li>
+                            <li><i class="fas fa-check"></i> أفضل الممارسات</li>
+                        </ul>
+                        <button class="start-tutorial-btn">ابدأ الدرس</button>
+                    </div>
+                </div>
+                
+                <div class="tutorial-card" data-tutorial="accessibility">
+                    <div class="tutorial-header">
+                        <div class="tutorial-icon">
+                            <i class="fas fa-universal-access"></i>
+                        </div>
+                        <div class="tutorial-title">إمكانية الوصول</div>
+                        <div class="tutorial-duration">30 دقيقة</div>
+                    </div>
+                    <div class="tutorial-content">
+                        <div class="tutorial-level level-advanced">متقدم</div>
+                        <div class="tutorial-description">
+                            إنشاء لوحات ألوان تراعي إمكانية الوصول وتدعم المستخدمين ذوي الاحتياجات الخاصة.
+                        </div>
+                        <ul class="tutorial-features">
+                            <li><i class="fas fa-check"></i> فحص التباين WCAG</li>
+                            <li><i class="fas fa-check"></i> محاكاة عمى الألوان</li>
+                            <li><i class="fas fa-check"></i> إرشادات إمكانية الوصول</li>
+                            <li><i class="fas fa-check"></i> اختبار وتحسين اللوحات</li>
+                        </ul>
+                        <button class="start-tutorial-btn">ابدأ الدرس</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-section">
+                <h2 class="video-title">مقاطع فيديو تعليمية</h2>
+                
+                <div class="video-grid">
+                    <div class="video-card" data-video="intro">
+                        <div class="video-thumbnail">
+                            <i class="fas fa-play"></i>
+                            <div class="play-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-name">مقدمة سريعة</div>
+                            <div class="video-description">نظرة عامة على التطبيق وميزاته الرئيسية</div>
+                            <div class="video-meta">
+                                <span>5:30</span>
+                                <span>مبتدئ</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video="first-palette">
+                        <div class="video-thumbnail">
+                            <i class="fas fa-palette"></i>
+                            <div class="play-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-name">إنشاء أول لوحة ألوان</div>
+                            <div class="video-description">خطوات إنشاء وتخصيص لوحة ألوان من البداية</div>
+                            <div class="video-meta">
+                                <span>8:15</span>
+                                <span>مبتدئ</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video="advanced-techniques">
+                        <div class="video-thumbnail">
+                            <i class="fas fa-magic"></i>
+                            <div class="play-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-name">تقنيات متقدمة</div>
+                            <div class="video-description">استخدام الميزات المتقدمة والذكاء الاصطناعي</div>
+                            <div class="video-meta">
+                                <span>12:45</span>
+                                <span>متقدم</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card" data-video="workflow">
+                        <div class="video-thumbnail">
+                            <i class="fas fa-project-diagram"></i>
+                            <div class="play-overlay">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-name">سير العمل الاحترافي</div>
+                            <div class="video-description">كيفية دمج التطبيق في سير العمل اليومي</div>
+                            <div class="video-meta">
+                                <span>15:20</span>
+                                <span>متوسط</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="glass">
+            <div class="footer-links">
+                <a href="guide.html"><i class="fas fa-book"></i> الدليل</a>
+                <a href="tutorials.html" class="active"><i class="fas fa-graduation-cap"></i> التعليمات</a>
+                <a href="privacy.html"><i class="fas fa-shield-alt"></i> الخصوصية</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> التواصل</a>
+            </div>
+            <p>جميع الحقوق محفوظة © 2023 Alqudimi Technology. تم تطويره بشغف لإنشاء تجارب ألوان استثنائية.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tutorial interaction handlers
+        document.querySelectorAll('.tutorial-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const tutorialId = card.dataset.tutorial;
+                startTutorial(tutorialId);
+            });
+        });
+        
+        document.querySelectorAll('.video-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const videoId = card.dataset.video;
+                playVideo(videoId);
+            });
+        });
+        
+        function startTutorial(tutorialId) {
+            // This would normally open an interactive tutorial
+            alert(`بدء الدرس التفاعلي: ${tutorialId}`);
+            // In a real implementation, this would open a modal or navigate to a tutorial page
+        }
+        
+        function playVideo(videoId) {
+            // This would normally open a video player
+            alert(`تشغيل الفيديو: ${videoId}`);
+            // In a real implementation, this would open a video player modal
+        }
+    </script>
+</body>
+</html>
+

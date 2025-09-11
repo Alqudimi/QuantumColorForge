@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التصدير - Quantum Color Forge</title>
+    <meta name="description" content="تصدير لوحات الألوان بصيغ متعددة للاستخدام في مختلف التطبيقات">
+    
+    <!-- External Resources -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    
+    <style>
+        .export-container {
+            grid-area: main;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .export-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .export-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .export-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .format-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .format-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .format-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .format-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--glass-bg), rgba(94, 114, 228, 0.1));
+        }
+        
+        .format-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .format-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .format-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .format-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .format-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .format-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .format-features i {
+            color: var(--success);
+            font-size: 0.8rem;
+        }
+        
+        .format-preview {
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            overflow-x: auto;
+            white-space: pre;
+        }
+        
+        .export-options {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .option-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+        
+        .palette-selector {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .selector-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .palette-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .palette-option {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .palette-option:hover {
+            background: var(--bg-secondary);
+        }
+        
+        .palette-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .current-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .palette-color {
+            aspect-ratio: 1;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .palette-color::after {
+            content: attr(data-hex);
+            position: absolute;
+            bottom: 0.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            font-family: 'Fira Code', monospace;
+        }
+        
+        .export-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .export-btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: var(--border-radius);
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .export-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .export-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .secondary-btn {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+        
+        .secondary-btn:hover {
+            background: var(--bg-secondary);
+        }
+        
+        .preview-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .preview-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .preview-content {
+            background: var(--bg-primary);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            overflow-x: auto;
+            white-space: pre;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .copy-preview {
+            margin-top: 1rem;
+            text-align: center;
+        }
+        
+        .copy-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .copy-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .export-title {
+                font-size: 2rem;
+            }
+            
+            .format-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .current-palette {
+                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            }
+            
+            .export-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="../index.html" ><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="../pages/projects.html" ><i class="fas fa-project-diagram"></i> المشاريع</a></li>
+                <li><a href="../pages/generator.html" ><i class="fas fa-magic"></i> المولد</a></li>
+                <li><a href="../pages/export.html" class="active"><i class="fas fa-file-export"></i> التصدير</a></li>
+                <li><a href="../pages/settings.html" ><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <header class="glass panel-3d">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <main class="export-container">
+            <div class="export-header">
+                <h1 class="export-title">تصدير لوحات الألوان</h1>
+                <p class="export-subtitle">
+                    صدّر لوحات الألوان بصيغ متعددة للاستخدام في مختلف التطبيقات والمنصات
+                </p>
+            </div>
+            
+            <div class="palette-selector">
+                <h2 class="selector-title">اختر اللوحة للتصدير</h2>
+                
+                <div class="palette-options">
+                    <button class="palette-option active" data-source="current">اللوحة الحالية</button>
+                    <button class="palette-option" data-source="saved">لوحة محفوظة</button>
+                    <button class="palette-option" data-source="custom">لوحة مخصصة</button>
+                </div>
+                
+                <div class="current-palette" id="current-palette">
+                    <!-- Colors will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="format-grid">
+                <div class="format-card selected" data-format="css">
+                    <div class="format-header">
+                        <i class="format-icon fab fa-css3-alt"></i>
+                        <h3 class="format-title">CSS Variables</h3>
+                    </div>
+                    <p class="format-description">
+                        متغيرات CSS مخصصة لاستخدامها مباشرة في مشاريع الويب
+                    </p>
+                    <ul class="format-features">
+                        <li><i class="fas fa-check"></i> متوافق مع جميع المتصفحات الحديثة</li>
+                        <li><i class="fas fa-check"></i> سهل التطبيق والتعديل</li>
+                        <li><i class="fas fa-check"></i> يدعم الثيمات المتعددة</li>
+                    </ul>
+                    <div class="format-preview">:root {
+  --color-primary: #5e72e4;
+  --color-secondary: #11cdef;
+  --color-success: #2dce89;
+}</div>
+                </div>
+                
+                <div class="format-card" data-format="scss">
+                    <div class="format-header">
+                        <i class="format-icon fab fa-sass"></i>
+                        <h3 class="format-title">SCSS Variables</h3>
+                    </div>
+                    <p class="format-description">
+                        متغيرات SCSS للاستخدام في مشاريع Sass/SCSS
+                    </p>
+                    <ul class="format-features">
+                        <li><i class="fas fa-check"></i> يدعم العمليات الحسابية</li>
+                        <li><i class="fas fa-check"></i> إمكانية إنشاء mixins</li>
+                        <li><i class="fas fa-check"></i> تنظيم أفضل للكود</li>
+                    </ul>
+                    <div class="format-preview">$color-primary: #5e72e4;
+$color-secondary: #11cdef;
+$color-success: #2dce89;</div>
+                </div>
+                
+                <div class="format-card" data-format="json">
+                    <div class="format-header">
+                        <i class="format-icon fas fa-code"></i>
+                        <h3 class="format-title">JSON</h3>
+                    </div>
+                    <p class="format-description">
+                        تنسيق JSON للاستخدام في التطبيقات والأدوات المختلفة
+                    </p>
+                    <ul class="format-features">
+                        <li><i class="fas fa-check"></i> متوافق مع جميع اللغات</li>
+                        <li><i class="fas fa-check"></i> سهل التحليل والمعالجة</li>
+                        <li><i class="fas fa-check"></i> يحتوي على معلومات إضافية</li>
+                    </ul>
+                    <div class="format-preview">{
+  "colors": [
+    {
+      "name": "Primary",
+      "hex": "#5e72e4"
+    }
+  ]
+}</div>
+                </div>
+                
+                <div class="format-card" data-format="ase">
+                    <div class="format-header">
+                        <i class="format-icon fab fa-adobe"></i>
+                        <h3 class="format-title">Adobe ASE</h3>
+                    </div>
+                    <p class="format-description">
+                        تنسيق Adobe Swatch Exchange للاستخدام في برامج Adobe
+                    </p>
+                    <ul class="format-features">
+                        <li><i class="fas fa-check"></i> متوافق مع Photoshop</li>
+                        <li><i class="fas fa-check"></i> متوافق مع Illustrator</li>
+                        <li><i class="fas fa-check"></i> يحافظ على أسماء الألوان</li>
+                    </ul>
+                    <div class="format-preview">Adobe Swatch Exchange
+Binary Format
+.ase file</div>
+                </div>
+                
+                <div class="format-card" data-format="gpl">
+                    <div class="format-header">
+                        <i class="format-icon fas fa-paint-brush"></i>
+                        <h3 class="format-title">GIMP Palette</h3>
+                    </div>
+                    <p class="format-description">
+                        تنسيق GIMP GPL للاستخدام في برامج التصميم المفتوحة المصدر
+                    </p>
+                    <ul class="format-features">
+                        <li><i class="fas fa-check"></i> متوافق مع GIMP</li>
+                        <li><i class="fas fa-check"></i> متوافق مع Inkscape</li>
+                        <li><i class="fas fa-check"></i> مفتوح المصدر</li>
+                    </ul>
+                    <div class="format-preview">GIMP Palette
+Name: My Palette
+#
+94 114 228 Primary</div>
+                </div>
+                
+                <div class="format-card" data-format="swift">
+                    <div class="format-header">
+                        <i class="format-icon fab fa-swift"></i>
+                        <h3 class="format-title">Swift/iOS</h3>
+                    </div>
+                    <p class="format-description">
+                        كود Swift للاستخدام في تطبيقات iOS وmacOS
+                    </p>
+                    <ul class="format-features">
+                        <li><i class="fas fa-check"></i> متوافق مع UIKit</li>
+                        <li><i class="fas fa-check"></i> متوافق مع SwiftUI</li>
+                        <li><i class="fas fa-check"></i> يدعم Dark Mode</li>
+                    </ul>
+                    <div class="format-preview">extension UIColor {
+  static let primary = UIColor(
+    red: 0.369, green: 0.447,
+    blue: 0.894, alpha: 1.0
+  )
+}</div>
+                </div>
+            </div>
+            
+            <div class="export-options">
+                <h2 class="option-title">خيارات التصدير</h2>
+                
+                <div class="options-grid">
+                    <div class="option-group">
+                        <h3 class="option-title">تضمين المعلومات</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="include-names" checked>
+                                <span>أسماء الألوان</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="include-metadata" checked>
+                                <span>معلومات إضافية</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="include-harmony">
+                                <span>نوع نظام الألوان</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="include-timestamp">
+                                <span>تاريخ الإنشاء</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <h3 class="option-title">تنسيقات الألوان</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="format-hex" checked>
+                                <span>HEX (#RRGGBB)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="format-rgb">
+                                <span>RGB (r, g, b)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="format-hsl">
+                                <span>HSL (h, s%, l%)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="format-lab">
+                                <span>LAB (l*, a*, b*)</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <h3 class="option-title">خيارات إضافية</h3>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="minify-output">
+                                <span>ضغط الملف</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="add-comments">
+                                <span>إضافة تعليقات</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="sort-colors">
+                                <span>ترتيب الألوان</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="accessibility-info">
+                                <span>معلومات إمكانية الوصول</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="export-actions">
+                <button class="export-btn" id="export-btn">
+                    <i class="fas fa-download"></i>
+                    تصدير اللوحة
+                </button>
+                <button class="export-btn secondary-btn" id="preview-btn">
+                    <i class="fas fa-eye"></i>
+                    معاينة
+                </button>
+                <button class="export-btn secondary-btn" id="copy-btn">
+                    <i class="fas fa-copy"></i>
+                    نسخ للحافظة
+                </button>
+            </div>
+            
+            <div class="preview-section" id="preview-section" style="display: none;">
+                <h2 class="preview-title">معاينة التصدير</h2>
+                <div class="preview-content" id="preview-content">
+                    <!-- Preview will be shown here -->
+                </div>
+                <div class="copy-preview">
+                    <button class="copy-btn" id="copy-preview-btn">
+                        <i class="fas fa-copy"></i>
+                        نسخ المعاينة
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="glass">
+            <div class="footer-links">
+                <a href="../docs/guide.html"><i class="fas fa-book"></i> الدليل</a>
+                <a href="../docs/tutorials.html"><i class="fas fa-graduation-cap"></i> التعليمات</a>
+                <a href="../docs/privacy.html"><i class="fas fa-shield-alt"></i> الخصوصية</a>
+                <a href="../docs/contact.html"><i class="fas fa-envelope"></i> التواصل</a>
+            </div>
+            <p>جميع الحقوق محفوظة © 2023 Alqudimi Technology. تم تطويره بشغف لإنشاء تجارب ألوان استثنائية.</p>
+        </footer>
+    </div>
+
+    <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/color-utils.js"></script>
+    <script>
+        class ExportManager {
+            constructor() {
+                this.selectedFormat = 'css';
+                this.currentPalette = [];
+                this.exportOptions = {
+                    includeNames: true,
+                    includeMetadata: true,
+                    includeHarmony: false,
+                    includeTimestamp: false,
+                    formatHex: true,
+                    formatRgb: false,
+                    formatHsl: false,
+                    formatLab: false,
+                    minifyOutput: false,
+                    addComments: false,
+                    sortColors: false,
+                    accessibilityInfo: false
+                };
+                
+                this.init();
+            }
+            
+            init() {
+                this.loadCurrentPalette();
+                this.setupEventListeners();
+                this.updatePaletteDisplay();
+            }
+            
+            loadCurrentPalette() {
+                // Load from localStorage or use default palette
+                const saved = localStorage.getItem('quantumColorForgeState');
+                if (saved) {
+                    try {
+                        const state = JSON.parse(saved);
+                        this.currentPalette = state.palette || this.getDefaultPalette();
+                    } catch (e) {
+                        this.currentPalette = this.getDefaultPalette();
+                    }
+                } else {
+                    this.currentPalette = this.getDefaultPalette();
+                }
+            }
+            
+            getDefaultPalette() {
+                return [
+                    { h: 220, s: 90, l: 60, hex: '#5e72e4', name: 'Primary Blue' },
+                    { h: 195, s: 100, l: 50, hex: '#11cdef', name: 'Cyan' },
+                    { h: 145, s: 80, l: 42, hex: '#2dce89', name: 'Success Green' },
+                    { h: 45, s: 100, l: 51, hex: '#fb6340', name: 'Warning Orange' },
+                    { h: 0, s: 90, l: 62, hex: '#f5365c', name: 'Danger Red' }
+                ];
+            }
+            
+            setupEventListeners() {
+                // Format selection
+                document.querySelectorAll('.format-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        document.querySelectorAll('.format-card').forEach(c => c.classList.remove('selected'));
+                        e.currentTarget.classList.add('selected');
+                        this.selectedFormat = e.currentTarget.dataset.format;
+                    });
+                });
+                
+                // Palette source selection
+                document.querySelectorAll('.palette-option').forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        document.querySelectorAll('.palette-option').forEach(o => o.classList.remove('active'));
+                        e.currentTarget.classList.add('active');
+                        this.handlePaletteSourceChange(e.currentTarget.dataset.source);
+                    });
+                });
+                
+                // Export options
+                document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    checkbox.addEventListener('change', (e) => {
+                        const optionName = e.target.id.replace(/-([a-z])/g, (g) => g[1].toUpperCase());
+                        this.exportOptions[optionName] = e.target.checked;
+                    });
+                });
+                
+                // Action buttons
+                document.getElementById('export-btn').addEventListener('click', () => {
+                    this.exportPalette();
+                });
+                
+                document.getElementById('preview-btn').addEventListener('click', () => {
+                    this.showPreview();
+                });
+                
+                document.getElementById('copy-btn').addEventListener('click', () => {
+                    this.copyToClipboard();
+                });
+                
+                document.getElementById('copy-preview-btn').addEventListener('click', () => {
+                    this.copyPreviewToClipboard();
+                });
+            }
+            
+            updatePaletteDisplay() {
+                const container = document.getElementById('current-palette');
+                container.innerHTML = '';
+                
+                this.currentPalette.forEach(color => {
+                    const colorDiv = document.createElement('div');
+                    colorDiv.className = 'palette-color';
+                    colorDiv.style.backgroundColor = color.hex;
+                    colorDiv.setAttribute('data-hex', color.hex);
+                    colorDiv.textContent = color.name || 'Color';
+                    
+                    container.appendChild(colorDiv);
+                });
+            }
+            
+            handlePaletteSourceChange(source) {
+                switch (source) {
+                    case 'current':
+                        this.loadCurrentPalette();
+                        break;
+                    case 'saved':
+                        this.loadSavedPalette();
+                        break;
+                    case 'custom':
+                        this.createCustomPalette();
+                        break;
+                }
+                this.updatePaletteDisplay();
+            }
+            
+            loadSavedPalette() {
+                const saved = JSON.parse(localStorage.getItem('savedPalettes') || '[]');
+                if (saved.length > 0) {
+                    this.currentPalette = saved[0].colors;
+                } else {
+                    this.showNotification('لا توجد لوحات محفوظة', 'warning');
+                }
+            }
+            
+            createCustomPalette() {
+                // This would open a color picker interface
+                this.showNotification('ميزة اللوحة المخصصة قيد التطوير', 'info');
+            }
+            
+            generateExportData() {
+                const timestamp = new Date().toISOString();
+                const paletteName = `Quantum Palette ${new Date().toLocaleDateString('ar')}`;
+                
+                switch (this.selectedFormat) {
+                    case 'css':
+                        return this.generateCSS();
+                    case 'scss':
+                        return this.generateSCSS();
+                    case 'json':
+                        return this.generateJSON();
+                    case 'ase':
+                        return this.generateASE();
+                    case 'gpl':
+                        return this.generateGPL();
+                    case 'swift':
+                        return this.generateSwift();
+                    default:
+                        return this.generateCSS();
+                }
+            }
+            
+            generateCSS() {
+                let css = '';
+                
+                if (this.exportOptions.addComments) {
+                    css += `/* Quantum Color Forge Palette */\n`;
+                    css += `/* Generated: ${new Date().toLocaleString('ar')} */\n\n`;
+                }
+                
+                css += ':root {\n';
+                
+                this.currentPalette.forEach((color, index) => {
+                    const name = this.exportOptions.includeNames ? 
+                        color.name.toLowerCase().replace(/\s+/g, '-') : 
+                        `color-${index + 1}`;
+                    
+                    if (this.exportOptions.formatHex) {
+                        css += `  --${name}: ${color.hex};\n`;
+                    }
+                    
+                    if (this.exportOptions.formatRgb) {
+                        const rgb = ColorUtils.hexToRgb(color.hex);
+                        css += `  --${name}-rgb: ${rgb.r}, ${rgb.g}, ${rgb.b};\n`;
+                    }
+                    
+                    if (this.exportOptions.formatHsl) {
+                        css += `  --${name}-hsl: ${color.h}, ${color.s}%, ${color.l}%;\n`;
+                    }
+                });
+                
+                css += '}';
+                
+                return this.exportOptions.minifyOutput ? css.replace(/\s+/g, ' ').trim() : css;
+            }
+            
+            generateSCSS() {
+                let scss = '';
+                
+                if (this.exportOptions.addComments) {
+                    scss += `// Quantum Color Forge Palette\n`;
+                    scss += `// Generated: ${new Date().toLocaleString('ar')}\n\n`;
+                }
+                
+                this.currentPalette.forEach((color, index) => {
+                    const name = this.exportOptions.includeNames ? 
+                        color.name.toLowerCase().replace(/\s+/g, '-') : 
+                        `color-${index + 1}`;
+                    
+                    if (this.exportOptions.formatHex) {
+                        scss += `$${name}: ${color.hex};\n`;
+                    }
+                    
+                    if (this.exportOptions.formatRgb) {
+                        const rgb = ColorUtils.hexToRgb(color.hex);
+                        scss += `$${name}-rgb: (${rgb.r}, ${rgb.g}, ${rgb.b});\n`;
+                    }
+                });
+                
+                return scss;
+            }
+            
+            generateJSON() {
+                const data = {
+                    name: `Quantum Palette ${new Date().toLocaleDateString('ar')}`,
+                    colors: this.currentPalette.map((color, index) => {
+                        const colorData = {};
+                        
+                        if (this.exportOptions.includeNames) {
+                            colorData.name = color.name;
+                        }
+                        
+                        if (this.exportOptions.formatHex) {
+                            colorData.hex = color.hex;
+                        }
+                        
+                        if (this.exportOptions.formatRgb) {
+                            colorData.rgb = ColorUtils.hexToRgb(color.hex);
+                        }
+                        
+                        if (this.exportOptions.formatHsl) {
+                            colorData.hsl = { h: color.h, s: color.s, l: color.l };
+                        }
+                        
+                        if (this.exportOptions.accessibilityInfo) {
+                            colorData.accessibility = {
+                                luminance: ColorUtils.getLuminance(color.hex),
+                                contrastWithWhite: ColorUtils.getContrastRatio(color.hex, '#ffffff'),
+                                contrastWithBlack: ColorUtils.getContrastRatio(color.hex, '#000000')
+                            };
+                        }
+                        
+                        return colorData;
+                    })
+                };
+                
+                if (this.exportOptions.includeMetadata) {
+                    data.metadata = {
+                        generator: 'Quantum Color Forge',
+                        version: '1.0.0',
+                        created: new Date().toISOString()
+                    };
+                }
+                
+                return JSON.stringify(data, null, this.exportOptions.minifyOutput ? 0 : 2);
+            }
+            
+            generateGPL() {
+                let gpl = 'GIMP Palette\n';
+                gpl += `Name: Quantum Palette\n`;
+                gpl += `Columns: ${this.currentPalette.length}\n`;
+                gpl += '#\n';
+                
+                this.currentPalette.forEach(color => {
+                    const rgb = ColorUtils.hexToRgb(color.hex);
+                    const name = this.exportOptions.includeNames ? color.name : 'Untitled';
+                    gpl += `${rgb.r.toString().padStart(3)} ${rgb.g.toString().padStart(3)} ${rgb.b.toString().padStart(3)} ${name}\n`;
+                });
+                
+                return gpl;
+            }
+            
+            generateASE() {
+                // ASE is a binary format, so we'll return a placeholder
+                return 'Adobe Swatch Exchange (ASE) format requires binary encoding.\nThis feature will be available in a future update.';
+            }
+            
+            generateSwift() {
+                let swift = '';
+                
+                if (this.exportOptions.addComments) {
+                    swift += `// Quantum Color Forge Palette\n`;
+                    swift += `// Generated: ${new Date().toLocaleString('ar')}\n\n`;
+                }
+                
+                swift += 'import UIKit\n\n';
+                swift += 'extension UIColor {\n';
+                
+                this.currentPalette.forEach(color => {
+                    const rgb = ColorUtils.hexToRgb(color.hex);
+                    const name = this.exportOptions.includeNames ? 
+                        color.name.toLowerCase().replace(/\s+/g, '') : 
+                        `color${this.currentPalette.indexOf(color) + 1}`;
+                    
+                    const r = (rgb.r / 255).toFixed(3);
+                    const g = (rgb.g / 255).toFixed(3);
+                    const b = (rgb.b / 255).toFixed(3);
+                    
+                    swift += `    static let ${name} = UIColor(red: ${r}, green: ${g}, blue: ${b}, alpha: 1.0)\n`;
+                });
+                
+                swift += '}';
+                
+                return swift;
+            }
+            
+            exportPalette() {
+                const data = this.generateExportData();
+                const filename = this.getFilename();
+                
+                this.downloadFile(data, filename);
+                this.showNotification('تم تصدير اللوحة بنجاح', 'success');
+            }
+            
+            getFilename() {
+                const timestamp = new Date().toISOString().slice(0, 10);
+                const extensions = {
+                    css: 'css',
+                    scss: 'scss',
+                    json: 'json',
+                    ase: 'ase',
+                    gpl: 'gpl',
+                    swift: 'swift'
+                };
+                
+                return `quantum-palette-${timestamp}.${extensions[this.selectedFormat]}`;
+            }
+            
+            downloadFile(content, filename) {
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                link.click();
+                URL.revokeObjectURL(url);
+            }
+            
+            showPreview() {
+                const data = this.generateExportData();
+                const previewSection = document.getElementById('preview-section');
+                const previewContent = document.getElementById('preview-content');
+                
+                previewContent.textContent = data;
+                previewSection.style.display = 'block';
+                previewSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            copyToClipboard() {
+                const data = this.generateExportData();
+                navigator.clipboard.writeText(data).then(() => {
+                    this.showNotification('تم نسخ البيانات إلى الحافظة', 'success');
+                }).catch(() => {
+                    this.showNotification('فشل في النسخ', 'error');
+                });
+            }
+            
+            copyPreviewToClipboard() {
+                const previewContent = document.getElementById('preview-content');
+                navigator.clipboard.writeText(previewContent.textContent).then(() => {
+                    this.showNotification('تم نسخ المعاينة إلى الحافظة', 'success');
+                }).catch(() => {
+                    this.showNotification('فشل في النسخ', 'error');
+                });
+            }
+            
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 3000);
+            }
+        }
+        
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            new ExportManager();
+        });
+    </script>
+</body>
+</html>
+

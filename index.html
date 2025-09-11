@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Color Forge - Alqudimi Technology</title>
+    <meta name="description" content="منصة متطورة لتوليد وتحرير وإدارة لوحات الألوان">
+    
+    <!-- External Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <style>
+        /* Additional styles for demo colors */
+        .demo-colors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .demo-color-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .demo-color-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .demo-color-preview {
+            height: 120px;
+            cursor: pointer;
+        }
+        
+        .demo-color-info {
+            padding: 1rem;
+            background: var(--bg-secondary);
+        }
+        
+        .demo-color-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .demo-color-value {
+            font-family: 'Fira Code', monospace;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="pages/projects.html"><i class="fas fa-project-diagram"></i> المشاريع</a></li>
+                <li><a href="pages/generator.html"><i class="fas fa-magic"></i> المولد</a></li>
+                <li><a href="pages/export.html"><i class="fas fa-file-export"></i> التصدير</a></li>
+                <li><a href="pages/settings.html"><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <header class="glass panel-3d">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <main>
+            <div class="color-palette-container">
+                <div class="control-panel glass">
+                    <div class="color-system-selector">
+                        <button class="system-btn active" data-system="monochromatic">أحادي اللون</button>
+                        <button class="system-btn" data-system="analogous">متشابه</button>
+                        <button class="system-btn" data-system="complementary">مكمل</button>
+                        <button class="system-btn" data-system="triadic">ثلاثي</button>
+                        <button class="system-btn" data-system="tetradic">رباعي</button>
+                        <button class="system-btn" data-system="compound">مركب</button>
+                    </div>
+                    
+                    <div class="color-inputs">
+                        <input type="color" class="color-input" id="baseColor" value="#5e72e4">
+                        <input type="color" class="color-input" id="accentColor" value="#11cdef">
+                        <input type="color" class="color-input" id="neutralColor" value="#8898aa">
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="generateBtn">
+                            <i class="fas fa-magic"></i> توليد لوحة جديدة
+                        </button>
+                        <button class="btn btn-secondary" id="saveBtn">
+                            <i class="fas fa-save"></i> حفظ اللوحة
+                        </button>
+                        <button class="btn btn-success" id="exportBtn">
+                            <i class="fas fa-download"></i> تصدير
+                        </button>
+                        <button class="btn btn-secondary" id="importBtn">
+                            <i class="fas fa-upload"></i> استيراد
+                        </button>
+                        <button class="btn btn-warning" id="clearBtn">
+                            <i class="fas fa-trash"></i> مسح الكل
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Demo Color Palette -->
+                <div class="demo-colors" id="colorPalette">
+                    <div class="demo-color-card">
+                        <div class="demo-color-preview" style="background: #5e72e4;"></div>
+                        <div class="demo-color-info">
+                            <div class="demo-color-name">اللون الأساسي</div>
+                            <div class="demo-color-value">#5e72e4</div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-color-card">
+                        <div class="demo-color-preview" style="background: #11cdef;"></div>
+                        <div class="demo-color-info">
+                            <div class="demo-color-name">اللون المكمل</div>
+                            <div class="demo-color-value">#11cdef</div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-color-card">
+                        <div class="demo-color-preview" style="background: #8898aa;"></div>
+                        <div class="demo-color-info">
+                            <div class="demo-color-name">اللون المحايد</div>
+                            <div class="demo-color-value">#8898aa</div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-color-card">
+                        <div class="demo-color-preview" style="background: #f5365c;"></div>
+                        <div class="demo-color-info">
+                            <div class="demo-color-name">لون التحذير</div>
+                            <div class="demo-color-value">#f5365c</div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-color-card">
+                        <div class="demo-color-preview" style="background: #2dce89;"></div>
+                        <div class="demo-color-info">
+                            <div class="demo-color-name">لون النجاح</div>
+                            <div class="demo-color-value">#2dce89</div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-color-card">
+                        <div class="demo-color-preview" style="background: #fb6340;"></div>
+                        <div class="demo-color-info">
+                            <div class="demo-color-name">لون التنبيه</div>
+                            <div class="demo-color-value">#fb6340</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="glass">
+            <div class="footer-links">
+                <a href="docs/guide.html"><i class="fas fa-book"></i> الدليل</a>
+                <a href="docs/tutorials.html"><i class="fas fa-graduation-cap"></i> التعليمات</a>
+                <a href="docs/privacy.html"><i class="fas fa-shield-alt"></i> الخصوصية</a>
+                <a href="docs/contact.html"><i class="fas fa-envelope"></i> التواصل</a>
+            </div>
+            <p>جميع الحقوق محفوظة © 2023 Alqudimi Technology. تم تطويره بشغف لإنشاء تجارب ألوان استثنائية.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Simple sidebar functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const sidebarClose = document.getElementById('sidebarClose');
+            
+            function openSidebar() {
+                sidebar.classList.add('open');
+                sidebarOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeSidebar() {
+                sidebar.classList.remove('open');
+                sidebarOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            if (menuToggle) {
+                menuToggle.addEventListener('click', openSidebar);
+            }
+            
+            if (sidebarClose) {
+                sidebarClose.addEventListener('click', closeSidebar);
+            }
+            
+            if (sidebarOverlay) {
+                sidebarOverlay.addEventListener('click', closeSidebar);
+            }
+            
+            // Simple button interactions
+            const buttons = document.querySelectorAll('.btn, .system-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from siblings if it's a system button
+                    if (this.classList.contains('system-btn')) {
+                        document.querySelectorAll('.system-btn').forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                    
+                    // Simple feedback
+                    const originalText = this.innerHTML;
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+            
+            // Color input interactions
+            const colorInputs = document.querySelectorAll('.color-input');
+            colorInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    console.log('Color changed to:', this.value);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياسة الخصوصية - Quantum Color Forge</title>
+    <meta name="description" content="سياسة الخصوصية وحماية البيانات في Quantum Color Forge">
+    
+    <!-- External Resources -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    
+    <style>
+        .privacy-container {
+            grid-area: main;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .privacy-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .privacy-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .privacy-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            line-height: 1.8;
+        }
+        
+        .privacy-content h2 {
+            color: var(--primary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .privacy-content h3 {
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .privacy-content p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        .privacy-content ul, .privacy-content ol {
+            margin-bottom: 1rem;
+            padding-right: 2rem;
+        }
+        
+        .privacy-content li {
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(94, 114, 228, 0.1), rgba(94, 114, 228, 0.05));
+            border: 1px solid rgba(94, 114, 228, 0.3);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .contact-info {
+            background: var(--bg-tertiary);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .contact-info h3 {
+            margin-top: 0;
+            color: var(--text-primary);
+        }
+        
+        .contact-info a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .last-updated {
+            text-align: center;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        @media (max-width: 768px) {
+            .privacy-title {
+                font-size: 2rem;
+            }
+            
+            .privacy-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="../index.html" ><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="../pages/projects.html" ><i class="fas fa-project-diagram"></i> المشاريع</a></li>
+                <li><a href="../pages/generator.html" ><i class="fas fa-magic"></i> المولد</a></li>
+                <li><a href="../pages/export.html" ><i class="fas fa-file-export"></i> التصدير</a></li>
+                <li><a href="../pages/settings.html" ><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <header class="glass panel-3d">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <main class="privacy-container">
+            <div class="privacy-header">
+                <h1 class="privacy-title">سياسة الخصوصية</h1>
+                <p>نحن ملتزمون بحماية خصوصيتك وبياناتك الشخصية</p>
+            </div>
+            
+            <div class="privacy-content">
+                <div class="highlight-box">
+                    <p><strong>ملخص سريع:</strong> نحن نحترم خصوصيتك ولا نجمع أو نشارك بياناتك الشخصية مع أطراف ثالثة. جميع بياناتك محفوظة محلياً على جهازك.</p>
+                </div>
+                
+                <h2>1. مقدمة</h2>
+                <p>
+                    تحدد هذه السياسة كيفية جمع واستخدام وحماية المعلومات عند استخدامك لتطبيق Quantum Color Forge ("التطبيق"). نحن ملتزمون بحماية خصوصيتك وضمان أمان بياناتك.
+                </p>
+                
+                <h2>2. المعلومات التي نجمعها</h2>
+                
+                <h3>2.1 البيانات المحفوظة محلياً</h3>
+                <p>
+                    يحفظ التطبيق البيانات التالية محلياً على جهازك باستخدام تقنية Local Storage:
+                </p>
+                <ul>
+                    <li>لوحات الألوان التي تنشئها</li>
+                    <li>إعدادات التطبيق المخصصة</li>
+                    <li>تفضيلاتك الشخصية</li>
+                    <li>سجل المشاريع المحفوظة</li>
+                </ul>
+                
+                <h3>2.2 البيانات التي لا نجمعها</h3>
+                <p>
+                    نحن لا نجمع أو نخزن أي من المعلومات التالية:
+                </p>
+                <ul>
+                    <li>المعلومات الشخصية (الاسم، البريد الإلكتروني، رقم الهاتف)</li>
+                    <li>عنوان IP أو معلومات الموقع الجغرافي</li>
+                    <li>بيانات الاستخدام أو التحليلات</li>
+                    <li>ملفات تعريف الارتباط للتتبع</li>
+                </ul>
+                
+                <h2>3. كيفية استخدام المعلومات</h2>
+                
+                <h3>3.1 الغرض من جمع البيانات</h3>
+                <p>
+                    البيانات المحفوظة محلياً تُستخدم حصرياً لـ:
+                </p>
+                <ul>
+                    <li>تحسين تجربة الاستخدام</li>
+                    <li>حفظ عملك وإعداداتك</li>
+                    <li>توفير ميزات مخصصة</li>
+                    <li>ضمان استمرارية العمل بين الجلسات</li>
+                </ul>
+                
+                <h3>3.2 عدم المشاركة</h3>
+                <p>
+                    نحن لا نشارك أو نبيع أو ننقل بياناتك إلى أي أطراف ثالثة تحت أي ظرف من الظروف.
+                </p>
+                
+                <h2>4. أمان البيانات</h2>
+                
+                <h3>4.1 الحماية المحلية</h3>
+                <p>
+                    جميع بياناتك محفوظة محلياً على جهازك ومحمية بواسطة:
+                </p>
+                <ul>
+                    <li>تشفير البيانات في المتصفح</li>
+                    <li>عدم الإرسال عبر الإنترنت</li>
+                    <li>الوصول المحدود للتطبيق فقط</li>
+                    <li>حماية ضد الوصول غير المصرح به</li>
+                </ul>
+                
+                <h3>4.2 مسؤولية المستخدم</h3>
+                <p>
+                    أنت مسؤول عن:
+                </p>
+                <ul>
+                    <li>حماية جهازك بكلمة مرور قوية</li>
+                    <li>تحديث متصفحك بانتظام</li>
+                    <li>عمل نسخ احتياطية من مشاريعك المهمة</li>
+                    <li>عدم استخدام أجهزة عامة للمشاريع الحساسة</li>
+                </ul>
+                
+                <h2>5. ملفات تعريف الارتباط</h2>
+                
+                <h3>5.1 الاستخدام المحدود</h3>
+                <p>
+                    نستخدم ملفات تعريف الارتباط الأساسية فقط لـ:
+                </p>
+                <ul>
+                    <li>حفظ إعدادات التطبيق</li>
+                    <li>تذكر تفضيلات اللغة</li>
+                    <li>ضمان عمل التطبيق بشكل صحيح</li>
+                </ul>
+                
+                <h3>5.2 عدم التتبع</h3>
+                <p>
+                    نحن لا نستخدم ملفات تعريف الارتباط لـ:
+                </p>
+                <ul>
+                    <li>تتبع سلوك المستخدم</li>
+                    <li>جمع بيانات التحليلات</li>
+                    <li>الإعلانات المستهدفة</li>
+                    <li>المشاركة مع أطراف ثالثة</li>
+                </ul>
+                
+                <h2>6. حقوقك</h2>
+                
+                <h3>6.1 التحكم في البيانات</h3>
+                <p>
+                    لديك الحق الكامل في:
+                </p>
+                <ul>
+                    <li>الوصول إلى جميع بياناتك المحفوظة</li>
+                    <li>تعديل أو حذف أي بيانات</li>
+                    <li>تصدير بياناتك في أي وقت</li>
+                    <li>مسح جميع البيانات نهائياً</li>
+                </ul>
+                
+                <h3>6.2 كيفية إدارة البيانات</h3>
+                <p>
+                    يمكنك إدارة بياناتك من خلال:
+                </p>
+                <ul>
+                    <li>إعدادات التطبيق</li>
+                    <li>أدوات المتصفح لإدارة Local Storage</li>
+                    <li>ميزة التصدير والاستيراد</li>
+                    <li>خيار مسح جميع البيانات</li>
+                </ul>
+                
+                <h2>7. التطبيقات الخارجية</h2>
+                
+                <h3>7.1 الروابط الخارجية</h3>
+                <p>
+                    قد يحتوي التطبيق على روابط لمواقع خارجية. نحن لسنا مسؤولين عن سياسات الخصوصية لهذه المواقع.
+                </p>
+                
+                <h3>7.2 التكامل مع الخدمات</h3>
+                <p>
+                    عند استخدام ميزات التصدير، قد تحتاج لاستخدام خدمات خارجية. تأكد من مراجعة سياسات الخصوصية لتلك الخدمات.
+                </p>
+                
+                <h2>8. الأطفال والقُصر</h2>
+                <p>
+                    التطبيق مناسب لجميع الأعمار. نحن لا نجمع معلومات شخصية من أي مستخدم، بما في ذلك الأطفال دون سن 13 عاماً.
+                </p>
+                
+                <h2>9. التغييرات على السياسة</h2>
+                <p>
+                    قد نقوم بتحديث هذه السياسة من وقت لآخر. سيتم إشعارك بأي تغييرات مهمة من خلال:
+                </p>
+                <ul>
+                    <li>إشعار في التطبيق</li>
+                    <li>تحديث تاريخ آخر تعديل</li>
+                    <li>نشر النسخة الجديدة على الموقع</li>
+                </ul>
+                
+                <h2>10. الامتثال القانوني</h2>
+                <p>
+                    هذه السياسة متوافقة مع:
+                </p>
+                <ul>
+                    <li>اللائحة العامة لحماية البيانات (GDPR)</li>
+                    <li>قانون خصوصية المستهلك في كاليفورنيا (CCPA)</li>
+                    <li>القوانين المحلية لحماية البيانات</li>
+                </ul>
+                
+                <div class="contact-info">
+                    <h3>تواصل معنا</h3>
+                    <p>
+                        إذا كان لديك أي أسئلة حول سياسة الخصوصية، يرجى التواصل معنا:
+                    </p>
+                    <p>
+                        البريد الإلكتروني: <a href="mailto:privacy@alqudimi.tech">privacy@alqudimi.tech</a><br>
+                        الموقع: <a href="https://alqudimi.tech">www.alqudimi.tech</a>
+                    </p>
+                </div>
+                
+                <div class="last-updated">
+                    آخر تحديث: 11 سبتمبر 2023
+                </div>
+            </div>
+        </main>
+
+        <footer class="glass">
+            <div class="footer-links">
+                <a href="guide.html"><i class="fas fa-book"></i> الدليل</a>
+                <a href="tutorials.html"><i class="fas fa-graduation-cap"></i> التعليمات</a>
+                <a href="privacy.html" class="active"><i class="fas fa-shield-alt"></i> الخصوصية</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> التواصل</a>
+            </div>
+            <p>جميع الحقوق محفوظة © 2023 Alqudimi Technology. تم تطويره بشغف لإنشاء تجارب ألوان استثنائية.</p>
+        </footer>
+    </div>
+</body>
+</html>
+

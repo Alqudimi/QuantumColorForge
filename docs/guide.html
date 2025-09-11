@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل المستخدم - Quantum Color Forge</title>
+    <meta name="description" content="دليل شامل لاستخدام Quantum Color Forge">
+    
+    <!-- External Resources -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    
+    <style>
+        .guide-container {
+            grid-area: main;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .guide-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .guide-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .guide-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            line-height: 1.8;
+        }
+        
+        .guide-content h2 {
+            color: var(--primary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .guide-content h3 {
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+        
+        .guide-content p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        .guide-content ul, .guide-content ol {
+            margin-bottom: 1rem;
+            padding-right: 2rem;
+        }
+        
+        .guide-content li {
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: var(--bg-tertiary);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .feature-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, rgba(94, 114, 228, 0.1), rgba(94, 114, 228, 0.05));
+            border: 1px solid rgba(94, 114, 228, 0.3);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .tip-box .tip-icon {
+            color: var(--primary);
+            margin-left: 0.5rem;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, rgba(251, 99, 64, 0.1), rgba(251, 99, 64, 0.05));
+            border: 1px solid rgba(251, 99, 64, 0.3);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .warning-box .warning-icon {
+            color: var(--warning);
+            margin-left: 0.5rem;
+        }
+        
+        .code-block {
+            background: var(--bg-primary);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        .toc {
+            background: var(--bg-tertiary);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .toc h3 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .toc ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .toc li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .toc a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .toc a:hover {
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .guide-title {
+                font-size: 2rem;
+            }
+            
+            .guide-content {
+                padding: 2rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="../index.html" ><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="../pages/projects.html" ><i class="fas fa-project-diagram"></i> المشاريع</a></li>
+                <li><a href="../pages/generator.html" ><i class="fas fa-magic"></i> المولد</a></li>
+                <li><a href="../pages/export.html" ><i class="fas fa-file-export"></i> التصدير</a></li>
+                <li><a href="../pages/settings.html" ><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <header class="glass panel-3d">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <main class="guide-container">
+            <div class="guide-header">
+                <h1 class="guide-title">دليل المستخدم</h1>
+                <p>دليل شامل لاستخدام جميع ميزات Quantum Color Forge</p>
+            </div>
+            
+            <div class="guide-content">
+                <div class="toc">
+                    <h3>فهرس المحتويات</h3>
+                    <ul>
+                        <li><a href="#introduction">مقدمة</a></li>
+                        <li><a href="#getting-started">البدء السريع</a></li>
+                        <li><a href="#main-features">الميزات الرئيسية</a></li>
+                        <li><a href="#color-theory">نظرية الألوان</a></li>
+                        <li><a href="#advanced-features">الميزات المتقدمة</a></li>
+                        <li><a href="#export-options">خيارات التصدير</a></li>
+                        <li><a href="#tips-tricks">نصائح وحيل</a></li>
+                        <li><a href="#troubleshooting">حل المشاكل</a></li>
+                    </ul>
+                </div>
+                
+                <h2 id="introduction">مقدمة</h2>
+                <p>
+                    مرحباً بك في Quantum Color Forge، أداة متقدمة لإنشاء وإدارة لوحات الألوان. تم تصميم هذا التطبيق ليكون رفيقك المثالي في رحلة الإبداع، سواء كنت مصمماً محترفاً أو مطوراً أو فناناً أو حتى مبتدئاً في عالم الألوان.
+                </p>
+                
+                <p>
+                    يوفر التطبيق مجموعة شاملة من الأدوات التي تساعدك على إنشاء لوحات ألوان متناسقة وجميلة، مع دعم لأحدث تقنيات الذكاء الاصطناعي ونظريات الألوان المتقدمة.
+                </p>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="feature-title">الذكاء الاصطناعي</div>
+                        <div class="feature-description">توليد ألوان ذكي بناءً على المشاعر والحالة المزاجية</div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div class="feature-title">عجلة الألوان</div>
+                        <div class="feature-description">أداة تفاعلية لاختيار الألوان بدقة</div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="feature-title">استخراج من الصور</div>
+                        <div class="feature-description">استخراج لوحات ألوان من الصور الموجودة</div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="feature-title">تصدير متعدد</div>
+                        <div class="feature-description">تصدير بصيغ متعددة للاستخدام في مختلف التطبيقات</div>
+                    </div>
+                </div>
+                
+                <h2 id="getting-started">البدء السريع</h2>
+                
+                <h3>إنشاء لوحة ألوان جديدة</h3>
+                <ol>
+                    <li>افتح التطبيق من الصفحة الرئيسية</li>
+                    <li>اختر نظام الألوان المطلوب من القائمة المنسدلة</li>
+                    <li>انقر على "توليد لوحة جديدة" أو استخدم مفتاح المسافة</li>
+                    <li>استخدم أدوات التحرير لتخصيص الألوان حسب رغبتك</li>
+                    <li>احفظ اللوحة عند الانتهاء</li>
+                </ol>
+                
+                <div class="tip-box">
+                    <i class="fas fa-lightbulb tip-icon"></i>
+                    <strong>نصيحة:</strong> يمكنك استخدام مفتاح المسافة لتوليد لوحات ألوان عشوائية بسرعة!
+                </div>
+                
+                <h3>تخصيص الألوان</h3>
+                <p>
+                    لتخصيص لون معين في اللوحة:
+                </p>
+                <ul>
+                    <li>انقر على اللون المطلوب تعديله</li>
+                    <li>استخدم منتقي الألوان لاختيار لون جديد</li>
+                    <li>أو أدخل قيمة HEX مباشرة</li>
+                    <li>استخدم أشرطة التمرير لضبط HSL</li>
+                </ul>
+                
+                <h2 id="main-features">الميزات الرئيسية</h2>
+                
+                <h3>أنظمة الألوان المدعومة</h3>
+                <ul>
+                    <li><strong>أحادي اللون (Monochromatic):</strong> ألوان من نفس الدرجة بتشبع وإضاءة مختلفة</li>
+                    <li><strong>متشابه (Analogous):</strong> ألوان متجاورة على عجلة الألوان</li>
+                    <li><strong>مكمل (Complementary):</strong> ألوان متقابلة على عجلة الألوان</li>
+                    <li><strong>ثلاثي (Triadic):</strong> ثلاثة ألوان متباعدة بالتساوي</li>
+                    <li><strong>رباعي (Tetradic):</strong> أربعة ألوان تشكل مستطيلاً</li>
+                    <li><strong>مركب (Compound):</strong> مزيج من أنظمة متعددة</li>
+                </ul>
+                
+                <h3>أدوات التحرير</h3>
+                <p>
+                    يوفر التطبيق مجموعة شاملة من أدوات التحرير:
+                </p>
+                <ul>
+                    <li>منتقي الألوان التفاعلي</li>
+                    <li>أشرطة تمرير HSL</li>
+                    <li>إدخال قيم HEX مباشرة</li>
+                    <li>أداة القطارة لاختيار الألوان من الشاشة</li>
+                    <li>معاينة فورية للتغييرات</li>
+                </ul>
+                
+                <h2 id="color-theory">نظرية الألوان</h2>
+                
+                <h3>فهم عجلة الألوان</h3>
+                <p>
+                    عجلة الألوان هي أداة أساسية في نظرية الألوان. تتكون من:
+                </p>
+                <ul>
+                    <li><strong>الألوان الأساسية:</strong> الأحمر، الأزرق، الأصفر</li>
+                    <li><strong>الألوان الثانوية:</strong> البرتقالي، الأخضر، البنفسجي</li>
+                    <li><strong>الألوان الثلاثية:</strong> مزيج من الأساسية والثانوية</li>
+                </ul>
+                
+                <h3>خصائص الألوان</h3>
+                <ul>
+                    <li><strong>الدرجة (Hue):</strong> اللون الأساسي على عجلة الألوان</li>
+                    <li><strong>التشبع (Saturation):</strong> شدة أو نقاء اللون</li>
+                    <li><strong>الإضاءة (Lightness):</strong> مدى فتحة أو قتامة اللون</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <i class="fas fa-exclamation-triangle warning-icon"></i>
+                    <strong>تنبيه:</strong> تأكد من فحص التباين عند استخدام الألوان في النصوص لضمان إمكانية القراءة.
+                </div>
+                
+                <h2 id="advanced-features">الميزات المتقدمة</h2>
+                
+                <h3>المولد بالذكاء الاصطناعي</h3>
+                <p>
+                    يستخدم المولد المتقدم تقنيات الذكاء الاصطناعي لإنشاء لوحات ألوان بناءً على:
+                </p>
+                <ul>
+                    <li>المشاعر والحالة المزاجية المطلوبة</li>
+                    <li>نوع المشروع (موقع ويب، تطبيق، طباعة)</li>
+                    <li>الجمهور المستهدف</li>
+                    <li>الاتجاهات الحديثة في التصميم</li>
+                </ul>
+                
+                <h3>استخراج الألوان من الصور</h3>
+                <p>
+                    يمكن للتطبيق تحليل الصور واستخراج لوحات ألوان منها:
+                </p>
+                <ol>
+                    <li>ارفع الصورة أو اسحبها إلى المنطقة المخصصة</li>
+                    <li>اختر طريقة الاستخراج (مهيمنة، نابضة، هادئة)</li>
+                    <li>حدد عدد الألوان المطلوب</li>
+                    <li>انقر على "استخراج الألوان"</li>
+                </ol>
+                
+                <h3>فحص إمكانية الوصول</h3>
+                <p>
+                    يتضمن التطبيق أدوات لفحص إمكانية الوصول:
+                </p>
+                <ul>
+                    <li>فحص نسبة التباين WCAG</li>
+                    <li>محاكاة عمى الألوان</li>
+                    <li>اقتراحات لتحسين إمكانية الوصول</li>
+                </ul>
+                
+                <h2 id="export-options">خيارات التصدير</h2>
+                
+                <h3>الصيغ المدعومة</h3>
+                <p>
+                    يدعم التطبيق تصدير لوحات الألوان بصيغ متعددة:
+                </p>
+                
+                <div class="code-block">
+/* CSS Variables */
+:root {
+  --color-primary: #5e72e4;
+  --color-secondary: #11cdef;
+  --color-success: #2dce89;
+}
+                </div>
+                
+                <div class="code-block">
+// SCSS Variables
+$color-primary: #5e72e4;
+$color-secondary: #11cdef;
+$color-success: #2dce89;
+                </div>
+                
+                <div class="code-block">
+{
+  "colors": [
+    {
+      "name": "Primary",
+      "hex": "#5e72e4",
+      "rgb": [94, 114, 228],
+      "hsl": [230, 75%, 63%]
+    }
+  ]
+}
+                </div>
+                
+                <h3>خيارات التخصيص</h3>
+                <ul>
+                    <li>تضمين أسماء الألوان</li>
+                    <li>إضافة معلومات إضافية</li>
+                    <li>اختيار تنسيقات الألوان</li>
+                    <li>ضغط الملفات</li>
+                </ul>
+                
+                <h2 id="tips-tricks">نصائح وحيل</h2>
+                
+                <h3>اختصارات لوحة المفاتيح</h3>
+                <ul>
+                    <li><strong>مسافة:</strong> توليد لوحة عشوائية</li>
+                    <li><strong>Ctrl + S:</strong> حفظ اللوحة</li>
+                    <li><strong>Ctrl + Z:</strong> التراجع</li>
+                    <li><strong>Ctrl + Y:</strong> الإعادة</li>
+                    <li><strong>Ctrl + C:</strong> نسخ اللون المحدد</li>
+                </ul>
+                
+                <h3>نصائح للحصول على أفضل النتائج</h3>
+                <ul>
+                    <li>ابدأ بلون أساسي قوي واستخدمه كنقطة انطلاق</li>
+                    <li>اختبر لوحة الألوان في سياقات مختلفة</li>
+                    <li>احرص على التوازن بين الألوان الدافئة والباردة</li>
+                    <li>استخدم الألوان المحايدة لتوازن التصميم</li>
+                    <li>فكر في الجمهور المستهدف والرسالة المطلوب إيصالها</li>
+                </ul>
+                
+                <div class="tip-box">
+                    <i class="fas fa-star tip-icon"></i>
+                    <strong>نصيحة متقدمة:</strong> استخدم قاعدة 60-30-10 في توزيع الألوان: 60% لون أساسي، 30% لون ثانوي، 10% لون مميز.
+                </div>
+                
+                <h2 id="troubleshooting">حل المشاكل</h2>
+                
+                <h3>المشاكل الشائعة وحلولها</h3>
+                
+                <h4>التطبيق لا يحمل بشكل صحيح</h4>
+                <ul>
+                    <li>تأكد من تفعيل JavaScript في المتصفح</li>
+                    <li>امسح ذاكرة التخزين المؤقت وأعد تحميل الصفحة</li>
+                    <li>تحقق من اتصال الإنترنت</li>
+                </ul>
+                
+                <h4>لا يمكن حفظ اللوحات</h4>
+                <ul>
+                    <li>تأكد من تفعيل Local Storage في المتصفح</li>
+                    <li>تحقق من وجود مساحة كافية في التخزين</li>
+                    <li>جرب استخدام متصفح مختلف</li>
+                </ul>
+                
+                <h4>مشاكل في التصدير</h4>
+                <ul>
+                    <li>تأكد من السماح بتنزيل الملفات في المتصفح</li>
+                    <li>جرب تصدير بصيغة مختلفة</li>
+                    <li>تحقق من إعدادات الحماية في المتصفح</li>
+                </ul>
+                
+                <div class="warning-box">
+                    <i class="fas fa-info-circle warning-icon"></i>
+                    <strong>ملاحظة:</strong> إذا استمرت المشاكل، يرجى التواصل معنا عبر صفحة الدعم الفني.
+                </div>
+                
+                <h3>الحصول على المساعدة</h3>
+                <p>
+                    إذا كنت بحاجة إلى مساعدة إضافية:
+                </p>
+                <ul>
+                    <li>راجع صفحة التعليمات للحصول على دروس تفاعلية</li>
+                    <li>تواصل معنا عبر صفحة التواصل</li>
+                    <li>ابحث في قاعدة المعرفة عن حلول للمشاكل الشائعة</li>
+                    <li>انضم إلى مجتمع المستخدمين للحصول على نصائح من المحترفين</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="glass">
+            <div class="footer-links">
+                <a href="guide.html" class="active"><i class="fas fa-book"></i> الدليل</a>
+                <a href="tutorials.html"><i class="fas fa-graduation-cap"></i> التعليمات</a>
+                <a href="privacy.html"><i class="fas fa-shield-alt"></i> الخصوصية</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> التواصل</a>
+            </div>
+            <p>جميع الحقوق محفوظة © 2023 Alqudimi Technology. تم تطويره بشغف لإنشاء تجارب ألوان استثنائية.</p>
+        </footer>
+    </div>
+</body>
+</html>
+

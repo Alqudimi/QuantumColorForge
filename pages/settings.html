@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات - Quantum Color Forge</title>
+    <meta name="description" content="إعدادات التطبيق والتخصيص الشخصي">
+    
+    <!-- External Resources -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/main.css">
+    
+    <style>
+        .settings-container {
+            grid-area: main;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .settings-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .settings-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), hsl(270, 90%, 65%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .settings-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .settings-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+        
+        .nav-tab {
+            padding: 1rem 2rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .nav-tab:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .settings-content {
+            display: grid;
+            gap: 2rem;
+        }
+        
+        .settings-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            display: none;
+        }
+        
+        .settings-section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .setting-group {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        
+        .setting-group:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            gap: 2rem;
+        }
+        
+        .setting-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .setting-info {
+            flex: 1;
+        }
+        
+        .setting-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .setting-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+        
+        .setting-control {
+            flex-shrink: 0;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--bg-tertiary);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .toggle-switch.active {
+            background: var(--primary);
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(30px);
+        }
+        
+        .select-control {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            min-width: 150px;
+            cursor: pointer;
+        }
+        
+        .slider-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 200px;
+        }
+        
+        .slider {
+            flex: 1;
+        }
+        
+        .slider-value {
+            min-width: 50px;
+            text-align: center;
+            font-family: 'Fira Code', monospace;
+            color: var(--text-secondary);
+        }
+        
+        .color-picker-control {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .color-picker-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .theme-option {
+            aspect-ratio: 1;
+            border: 2px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .theme-option:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .theme-option.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(94, 114, 228, 0.25);
+        }
+        
+        .theme-preview {
+            flex: 1;
+            display: flex;
+        }
+        
+        .theme-color {
+            flex: 1;
+        }
+        
+        .theme-name {
+            padding: 0.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .action-btn {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .action-btn.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .action-btn.danger {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+        
+        .storage-info {
+            background: var(--bg-tertiary);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .storage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .storage-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .storage-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        
+        .storage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), var(--primary));
+            transition: var(--transition);
+        }
+        
+        .keyboard-shortcuts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--bg-tertiary);
+            border-radius: var(--border-radius);
+        }
+        
+        .shortcut-keys {
+            display: flex;
+            gap: 0.25rem;
+        }
+        
+        .key {
+            padding: 0.25rem 0.5rem;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .settings-title {
+                font-size: 2rem;
+            }
+            
+            .settings-nav {
+                flex-direction: column;
+            }
+            
+            .setting-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+            
+            .theme-grid {
+                grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="../index.html" ><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="../pages/projects.html" ><i class="fas fa-project-diagram"></i> المشاريع</a></li>
+                <li><a href="../pages/generator.html" ><i class="fas fa-magic"></i> المولد</a></li>
+                <li><a href="../pages/export.html" ><i class="fas fa-file-export"></i> التصدير</a></li>
+                <li><a href="../pages/settings.html" class="active"><i class="fas fa-cog"></i> الإعدادات</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <header class="glass panel-3d">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-palette"></i>
+                </div>
+                <span>Quantum Color Forge</span>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <main class="settings-container">
+            <div class="settings-header">
+                <h1 class="settings-title">الإعدادات</h1>
+                <p class="settings-subtitle">
+                    خصص تجربتك في Quantum Color Forge وفقاً لتفضيلاتك الشخصية
+                </p>
+            </div>
+            
+            <div class="settings-nav">
+                <button class="nav-tab active" data-tab="appearance">
+                    <i class="fas fa-paint-brush"></i>
+                    المظهر
+                </button>
+                <button class="nav-tab" data-tab="behavior">
+                    <i class="fas fa-cogs"></i>
+                    السلوك
+                </button>
+                <button class="nav-tab" data-tab="accessibility">
+                    <i class="fas fa-universal-access"></i>
+                    إمكانية الوصول
+                </button>
+                <button class="nav-tab" data-tab="data">
+                    <i class="fas fa-database"></i>
+                    البيانات
+                </button>
+                <button class="nav-tab" data-tab="shortcuts">
+                    <i class="fas fa-keyboard"></i>
+                    الاختصارات
+                </button>
+                <button class="nav-tab" data-tab="about">
+                    <i class="fas fa-info-circle"></i>
+                    حول التطبيق
+                </button>
+            </div>
+            
+            <div class="settings-content">
+                <!-- Appearance Settings -->
+                <div class="settings-section active" data-section="appearance">
+                    <h2 class="section-title">
+                        <i class="fas fa-paint-brush"></i>
+                        إعدادات المظهر
+                    </h2>
+                    
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">الوضع الداكن</div>
+                                <div class="setting-description">تفعيل الوضع الداكن لراحة العين في الإضاءة المنخفضة</div>
+                            </div>
+                            <div class="setting-control">
+                                <div class="toggle-switch" id="dark-mode-toggle">
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">التبديل التلقائي للوضع</div>
+                                <div class="setting-description">تبديل تلقائي بين الوضع الفاتح والداكن حسب وقت النظام</div>
+                            </div>
+                            <div class="setting-control">
+                                <div class="toggle-switch" id="auto-theme-toggle">
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">لون التمييز الرئيسي</div>
+                                <div class="setting-description">اختر لون التمييز المستخدم في واجهة التطبيق</div>
+                            </div>
+                            <div class="setting-control">
+                                <div class="color-picker-control">
+                                    <input type="color" class="color-picker-input" id="accent-color" value="#5e72e4">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <div class="setting-label">الثيمات المحددة مسبقاً</div>
+                        <div class="theme-grid">
+                            <div class="theme-option active" data-theme="default">
+                                <div class="theme-preview">
+                                    <div class="theme-color" style="background: #5e72e4;"></div>
+                                    <div class="theme-color" style="background: #11cdef;"></div>
+                                    <div class="theme-color" style="background: #2dce89;"></div>
+                                </div>
+                                <div class="theme-name">افتراضي</div>
+                            </div>
+                            
+                            <div class="theme-option" data-theme="ocean">
+                                <div class="theme-preview">
+                                    <div class="theme-color" style="background: #0077be;"></div>
+                                    <div class="theme-color" style="background: #00a8cc;"></div>
+                                    <div class="theme-color" style="background: #7fdbff;"></div>
+                                </div>
+                                <div class="theme-name">محيطي</div>
+                            </div>
+                            
+                            <div class="theme-option" data-theme="sunset">
+                                <div class="theme-preview">
+                                    <div class="theme-color" style="background: #ff6b35;"></div>
+                                    <div class="theme-color" style="background: #f7931e;"></div>
+                                    <div class="theme-color" style="background: #ffd23f;"></div>
+                                </div>
+                                <div class="theme-name">غروب</div>
+                            </div>
+                            
+                            <div class="theme-option" data-theme="forest">
+                                <div class="theme-preview">
+                                    <div class="theme-color" style="background: #2ecc40;"></div>
+                                    <div class="theme-color" style="background: #3d9970;"></div>
+                                    <div class="theme-color" style="background: #01ff70;"></div>
+                                </div>
+                                <div class="theme-name">غابة</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Behavior Settings -->
+                <div class="settings-section" data-section="behavior">
+                    <h2 class="section-title">
+                        <i class="fas fa-cogs"></i>
+                        إعدادات السلوك
+                    </h2>
+                    
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">الحفظ التلقائي</div>
+                                <div class="setting-description">حفظ تلقائي للوحات الألوان أثناء العمل</div>
+                            </div>
+                            <div class="setting-control">
+                                <div class="toggle-switch active" id="auto-save-toggle">
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">فترة الحفظ التلقائي</div>
+                                <div class="setting-description">المدة بالثواني بين عمليات الحفظ التلقائي</div>
+                            </div>
+                            <div class="setting-control">
+                                <div class="slider-control">
+                                    <input type="range" class="slider" id="auto-save-interval" min="10" max="300" value="30">
+                                    <span class="slider-value" id="auto-save-value">30s</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">عدد الألوان الافتراضي</div>
+                                <div class="setting-description">العدد الافتراضي للألوان في اللوحات الجديدة</div>
+                            </div>
+                            <div class="setting-control">
+                                <select class="select-control" id="default-color-count">
+                                    <option value="3">3 ألوان</option>
+                                    <option value="5" selected>5 ألوان</option>
+                                    <option value="7">7 ألوان</option>
+                                    <option value="10">10 ألوان</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">نظام الألوان الافتراضي</div>
+                                <div class="setting-description">نظام الألوان المستخدم افتراضياً في المولد</div>
+                            </div>
+                            <div class="setting-control">
+                                <select class="select-control" id="default-harmony">
+                                    <option value="monochromatic">أحادي اللون</option>
+                                    <option value="analogous" selected>متشابه</option>
+                                    <option value="complementary">مكمل</option>
+                                    <option value="triadic">ثلاثي</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accessibility Settings -->
+                <div class="settings-section" data-section="accessibility">
+                    <h2 class="section-title">
+                        <i class="fas fa-universal-access"></i>
+                        إعدادات إمكانية الوصول
+                    </h2>
+                    
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">فحص التباين التلقائي</div>
+                                <div class="setting-description">فحص تلقائي لمستوى التباين في الألوان المختارة</div>
+                            </div>
+                            <div class="setting-control">
+                                <div class="toggle-switch active" id="contrast-check-toggle">
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">تحذيرات عمى الألوان</div>
+                                <div class="setting-description">عرض تحذيرات للألوان التي قد تكون صعبة التمييز</div>
+                            </div>
+                            <div class="setting-control">
+                                <div class="toggle-switch" id="colorblind-warnings-toggle">
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">حجم الخط</div>
+                                <div class="setting-description">تكبير أو تصغير حجم النص في التطبيق</div>
+                            </div>
+                            <div class="setting-control">
+                                <div class="slider-control">
+                                    <input type="range" class="slider" id="font-size" min="80" max="150" value="100">
+                                    <span class="slider-value" id="font-size-value">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">تقليل الحركة</div>
+                                <div class="setting-description">تقليل الرسوم المتحركة والانتقالات للمستخدمين الحساسين للحركة</div>
+                            </div>
+                            <div class="setting-control">
+                                <div class="toggle-switch" id="reduce-motion-toggle">
+                                    <div class="toggle-slider"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Data Settings -->
+                <div class="settings-section" data-section="data">
+                    <h2 class="section-title">
+                        <i class="fas fa-database"></i>
+                        إدارة البيانات
+                    </h2>
+                    
+                    <div class="setting-group">
+                        <div class="storage-info">
+                            <div class="storage-item">
+                                <span>لوحات الألوان المحفوظة</span>
+                                <span id="saved-palettes-count">12 لوحة</span>
+                            </div>
+                            <div class="storage-bar">
+                                <div class="storage-fill" style="width: 35%;"></div>
+                            </div>
+                            
+                            <div class="storage-item">
+                                <span>المشاريع</span>
+                                <span id="projects-count">8 مشاريع</span>
+                            </div>
+                            <div class="storage-bar">
+                                <div class="storage-fill" style="width: 20%;"></div>
+                            </div>
+                            
+                            <div class="storage-item">
+                                <span>إجمالي المساحة المستخدمة</span>
+                                <span id="total-storage">2.4 MB</span>
+                            </div>
+                            <div class="storage-bar">
+                                <div class="storage-fill" style="width: 15%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="action-btn" id="export-data-btn">
+                                <i class="fas fa-download"></i>
+                                تصدير جميع البيانات
+                            </button>
+                            <button class="action-btn" id="import-data-btn">
+                                <i class="fas fa-upload"></i>
+                                استيراد البيانات
+                            </button>
+                            <button class="action-btn danger" id="clear-data-btn">
+                                <i class="fas fa-trash"></i>
+                                مسح جميع البيانات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Keyboard Shortcuts -->
+                <div class="settings-section" data-section="shortcuts">
+                    <h2 class="section-title">
+                        <i class="fas fa-keyboard"></i>
+                        اختصارات لوحة المفاتيح
+                    </h2>
+                    
+                    <div class="setting-group">
+                        <div class="keyboard-shortcuts">
+                            <div class="shortcut-item">
+                                <span>إنشاء لوحة جديدة</span>
+                                <div class="shortcut-keys">
+                                    <span class="key">Ctrl</span>
+                                    <span class="key">N</span>
+                                </div>
+                            </div>
+                            
+                            <div class="shortcut-item">
+                                <span>حفظ اللوحة الحالية</span>
+                                <div class="shortcut-keys">
+                                    <span class="key">Ctrl</span>
+                                    <span class="key">S</span>
+                                </div>
+                            </div>
+                            
+                            <div class="shortcut-item">
+                                <span>فتح لوحة محفوظة</span>
+                                <div class="shortcut-keys">
+                                    <span class="key">Ctrl</span>
+                                    <span class="key">O</span>
+                                </div>
+                            </div>
+                            
+                            <div class="shortcut-item">
+                                <span>تصدير اللوحة</span>
+                                <div class="shortcut-keys">
+                                    <span class="key">Ctrl</span>
+                                    <span class="key">E</span>
+                                </div>
+                            </div>
+                            
+                            <div class="shortcut-item">
+                                <span>توليد ألوان عشوائية</span>
+                                <div class="shortcut-keys">
+                                    <span class="key">Space</span>
+                                </div>
+                            </div>
+                            
+                            <div class="shortcut-item">
+                                <span>التراجع</span>
+                                <div class="shortcut-keys">
+                                    <span class="key">Ctrl</span>
+                                    <span class="key">Z</span>
+                                </div>
+                            </div>
+                            
+                            <div class="shortcut-item">
+                                <span>الإعادة</span>
+                                <div class="shortcut-keys">
+                                    <span class="key">Ctrl</span>
+                                    <span class="key">Y</span>
+                                </div>
+                            </div>
+                            
+                            <div class="shortcut-item">
+                                <span>نسخ اللون المحدد</span>
+                                <div class="shortcut-keys">
+                                    <span class="key">Ctrl</span>
+                                    <span class="key">C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- About -->
+                <div class="settings-section" data-section="about">
+                    <h2 class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        حول التطبيق
+                    </h2>
+                    
+                    <div class="setting-group">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">الإصدار</div>
+                                <div class="setting-description">1.0.0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">المطور</div>
+                                <div class="setting-description">Alqudimi Technology</div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">الترخيص</div>
+                                <div class="setting-description">MIT License</div>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <div class="setting-label">آخر تحديث</div>
+                                <div class="setting-description">نوفمبر 2023</div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="action-btn" id="check-updates-btn">
+                                <i class="fas fa-sync"></i>
+                                فحص التحديثات
+                            </button>
+                            <button class="action-btn" id="report-bug-btn">
+                                <i class="fas fa-bug"></i>
+                                الإبلاغ عن خطأ
+                            </button>
+                            <button class="action-btn" id="feedback-btn">
+                                <i class="fas fa-comment"></i>
+                                إرسال ملاحظات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="glass">
+            <div class="footer-links">
+                <a href="../docs/guide.html"><i class="fas fa-book"></i> الدليل</a>
+                <a href="../docs/tutorials.html"><i class="fas fa-graduation-cap"></i> التعليمات</a>
+                <a href="../docs/privacy.html"><i class="fas fa-shield-alt"></i> الخصوصية</a>
+                <a href="../docs/contact.html"><i class="fas fa-envelope"></i> التواصل</a>
+            </div>
+            <p>جميع الحقوق محفوظة © 2023 Alqudimi Technology. تم تطويره بشغف لإنشاء تجارب ألوان استثنائية.</p>
+        </footer>
+    </div>
+
+    <script>
+        class SettingsManager {
+            constructor() {
+                this.settings = this.loadSettings();
+                this.init();
+            }
+            
+            init() {
+                this.setupEventListeners();
+                this.applySettings();
+                this.updateUI();
+            }
+            
+            loadSettings() {
+                const defaultSettings = {
+                    darkMode: false,
+                    autoTheme: false,
+                    accentColor: '#5e72e4',
+                    theme: 'default',
+                    autoSave: true,
+                    autoSaveInterval: 30,
+                    defaultColorCount: 5,
+                    defaultHarmony: 'analogous',
+                    contrastCheck: true,
+                    colorblindWarnings: false,
+                    fontSize: 100,
+                    reduceMotion: false
+                };
+                
+                const saved = localStorage.getItem('quantumColorForgeSettings');
+                return saved ? { ...defaultSettings, ...JSON.parse(saved) } : defaultSettings;
+            }
+            
+            saveSettings() {
+                localStorage.setItem('quantumColorForgeSettings', JSON.stringify(this.settings));
+            }
+            
+            setupEventListeners() {
+                // Tab navigation
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        const targetTab = e.currentTarget.dataset.tab;
+                        this.switchTab(targetTab);
+                    });
+                });
+                
+                // Toggle switches
+                this.setupToggle('dark-mode-toggle', 'darkMode');
+                this.setupToggle('auto-theme-toggle', 'autoTheme');
+                this.setupToggle('auto-save-toggle', 'autoSave');
+                this.setupToggle('contrast-check-toggle', 'contrastCheck');
+                this.setupToggle('colorblind-warnings-toggle', 'colorblindWarnings');
+                this.setupToggle('reduce-motion-toggle', 'reduceMotion');
+                
+                // Color picker
+                document.getElementById('accent-color').addEventListener('change', (e) => {
+                    this.settings.accentColor = e.target.value;
+                    this.saveSettings();
+                    this.applyAccentColor();
+                });
+                
+                // Sliders
+                this.setupSlider('auto-save-interval', 'autoSaveInterval', 's');
+                this.setupSlider('font-size', 'fontSize', '%');
+                
+                // Select controls
+                document.getElementById('default-color-count').addEventListener('change', (e) => {
+                    this.settings.defaultColorCount = parseInt(e.target.value);
+                    this.saveSettings();
+                });
+                
+                document.getElementById('default-harmony').addEventListener('change', (e) => {
+                    this.settings.defaultHarmony = e.target.value;
+                    this.saveSettings();
+                });
+                
+                // Theme selection
+                document.querySelectorAll('.theme-option').forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        document.querySelectorAll('.theme-option').forEach(o => o.classList.remove('active'));
+                        e.currentTarget.classList.add('active');
+                        this.settings.theme = e.currentTarget.dataset.theme;
+                        this.saveSettings();
+                        this.applyTheme();
+                    });
+                });
+                
+                // Action buttons
+                document.getElementById('export-data-btn').addEventListener('click', () => {
+                    this.exportData();
+                });
+                
+                document.getElementById('import-data-btn').addEventListener('click', () => {
+                    this.importData();
+                });
+                
+                document.getElementById('clear-data-btn').addEventListener('click', () => {
+                    this.clearData();
+                });
+                
+                document.getElementById('check-updates-btn').addEventListener('click', () => {
+                    this.checkUpdates();
+                });
+                
+                document.getElementById('report-bug-btn').addEventListener('click', () => {
+                    this.reportBug();
+                });
+                
+                document.getElementById('feedback-btn').addEventListener('click', () => {
+                    this.sendFeedback();
+                });
+            }
+            
+            setupToggle(elementId, settingKey) {
+                const toggle = document.getElementById(elementId);
+                toggle.addEventListener('click', () => {
+                    this.settings[settingKey] = !this.settings[settingKey];
+                    toggle.classList.toggle('active', this.settings[settingKey]);
+                    this.saveSettings();
+                    this.applySettings();
+                });
+            }
+            
+            setupSlider(elementId, settingKey, suffix) {
+                const slider = document.getElementById(elementId);
+                const valueDisplay = document.getElementById(elementId.replace('-', '-') + '-value');
+                
+                slider.addEventListener('input', () => {
+                    this.settings[settingKey] = parseInt(slider.value);
+                    valueDisplay.textContent = slider.value + suffix;
+                    this.saveSettings();
+                    this.applySettings();
+                });
+            }
+            
+            switchTab(tabName) {
+                // Update nav tabs
+                document.querySelectorAll('.nav-tab').forEach(tab => {
+                    tab.classList.toggle('active', tab.dataset.tab === tabName);
+                });
+                
+                // Update sections
+                document.querySelectorAll('.settings-section').forEach(section => {
+                    section.classList.toggle('active', section.dataset.section === tabName);
+                });
+            }
+            
+            updateUI() {
+                // Update toggles
+                document.getElementById('dark-mode-toggle').classList.toggle('active', this.settings.darkMode);
+                document.getElementById('auto-theme-toggle').classList.toggle('active', this.settings.autoTheme);
+                document.getElementById('auto-save-toggle').classList.toggle('active', this.settings.autoSave);
+                document.getElementById('contrast-check-toggle').classList.toggle('active', this.settings.contrastCheck);
+                document.getElementById('colorblind-warnings-toggle').classList.toggle('active', this.settings.colorblindWarnings);
+                document.getElementById('reduce-motion-toggle').classList.toggle('active', this.settings.reduceMotion);
+                
+                // Update color picker
+                document.getElementById('accent-color').value = this.settings.accentColor;
+                
+                // Update sliders
+                document.getElementById('auto-save-interval').value = this.settings.autoSaveInterval;
+                document.getElementById('auto-save-value').textContent = this.settings.autoSaveInterval + 's';
+                document.getElementById('font-size').value = this.settings.fontSize;
+                document.getElementById('font-size-value').textContent = this.settings.fontSize + '%';
+                
+                // Update selects
+                document.getElementById('default-color-count').value = this.settings.defaultColorCount;
+                document.getElementById('default-harmony').value = this.settings.defaultHarmony;
+                
+                // Update theme selection
+                document.querySelectorAll('.theme-option').forEach(option => {
+                    option.classList.toggle('active', option.dataset.theme === this.settings.theme);
+                });
+                
+                // Update storage info
+                this.updateStorageInfo();
+            }
+            
+            applySettings() {
+                this.applyDarkMode();
+                this.applyAccentColor();
+                this.applyFontSize();
+                this.applyReduceMotion();
+                this.applyTheme();
+            }
+            
+            applyDarkMode() {
+                if (this.settings.autoTheme) {
+                    const hour = new Date().getHours();
+                    const isDark = hour < 7 || hour > 19;
+                    document.body.classList.toggle('dark-theme', isDark);
+                } else {
+                    document.body.classList.toggle('dark-theme', this.settings.darkMode);
+                }
+            }
+            
+            applyAccentColor() {
+                document.documentElement.style.setProperty('--primary', this.settings.accentColor);
+            }
+            
+            applyFontSize() {
+                document.documentElement.style.setProperty('--font-scale', this.settings.fontSize / 100);
+            }
+            
+            applyReduceMotion() {
+                document.body.classList.toggle('reduce-motion', this.settings.reduceMotion);
+            }
+            
+            applyTheme() {
+                const themes = {
+                    default: { primary: '#5e72e4', secondary: '#11cdef', success: '#2dce89' },
+                    ocean: { primary: '#0077be', secondary: '#00a8cc', success: '#7fdbff' },
+                    sunset: { primary: '#ff6b35', secondary: '#f7931e', success: '#ffd23f' },
+                    forest: { primary: '#2ecc40', secondary: '#3d9970', success: '#01ff70' }
+                };
+                
+                const theme = themes[this.settings.theme];
+                if (theme) {
+                    Object.entries(theme).forEach(([key, value]) => {
+                        document.documentElement.style.setProperty(`--${key}`, value);
+                    });
+                }
+            }
+            
+            updateStorageInfo() {
+                // Calculate storage usage
+                const palettes = JSON.parse(localStorage.getItem('savedPalettes') || '[]');
+                const projects = JSON.parse(localStorage.getItem('savedProjects') || '[]');
+                
+                document.getElementById('saved-palettes-count').textContent = `${palettes.length} لوحة`;
+                document.getElementById('projects-count').textContent = `${projects.length} مشروع`;
+                
+                // Calculate total storage (approximate)
+                const totalSize = JSON.stringify(localStorage).length;
+                const sizeInMB = (totalSize / 1024 / 1024).toFixed(1);
+                document.getElementById('total-storage').textContent = `${sizeInMB} MB`;
+            }
+            
+            exportData() {
+                const data = {
+                    settings: this.settings,
+                    palettes: JSON.parse(localStorage.getItem('savedPalettes') || '[]'),
+                    projects: JSON.parse(localStorage.getItem('savedProjects') || '[]'),
+                    state: JSON.parse(localStorage.getItem('quantumColorForgeState') || '{}'),
+                    exportDate: new Date().toISOString()
+                };
+                
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `quantum-color-forge-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                link.click();
+                URL.revokeObjectURL(url);
+                
+                this.showNotification('تم تصدير البيانات بنجاح', 'success');
+            }
+            
+            importData() {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json';
+                input.onchange = (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            try {
+                                const data = JSON.parse(e.target.result);
+                                
+                                if (data.settings) {
+                                    this.settings = { ...this.settings, ...data.settings };
+                                    this.saveSettings();
+                                }
+                                
+                                if (data.palettes) {
+                                    localStorage.setItem('savedPalettes', JSON.stringify(data.palettes));
+                                }
+                                
+                                if (data.projects) {
+                                    localStorage.setItem('savedProjects', JSON.stringify(data.projects));
+                                }
+                                
+                                if (data.state) {
+                                    localStorage.setItem('quantumColorForgeState', JSON.stringify(data.state));
+                                }
+                                
+                                this.updateUI();
+                                this.applySettings();
+                                this.showNotification('تم استيراد البيانات بنجاح', 'success');
+                            } catch (error) {
+                                this.showNotification('فشل في استيراد البيانات', 'error');
+                            }
+                        };
+                        reader.readAsText(file);
+                    }
+                };
+                input.click();
+            }
+            
+            clearData() {
+                if (confirm('هل أنت متأكد من حذف جميع البيانات؟ هذا الإجراء لا يمكن التراجع عنه.')) {
+                    localStorage.removeItem('savedPalettes');
+                    localStorage.removeItem('savedProjects');
+                    localStorage.removeItem('quantumColorForgeState');
+                    
+                    this.updateStorageInfo();
+                    this.showNotification('تم مسح جميع البيانات', 'success');
+                }
+            }
+            
+            checkUpdates() {
+                this.showNotification('لا توجد تحديثات متاحة حالياً', 'info');
+            }
+            
+            reportBug() {
+                window.open('https://github.com/alqudimi/quantum-color-forge/issues', '_blank');
+            }
+            
+            sendFeedback() {
+                window.open('mailto:feedback@alqudimi.tech?subject=Quantum Color Forge Feedback', '_blank');
+            }
+            
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    if (document.body.contains(notification)) {
+                        document.body.removeChild(notification);
+                    }
+                }, 3000);
+            }
+        }
+        
+        // Initialize when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            new SettingsManager();
+        });
+    </script>
+</body>
+</html>
+
