@@ -59,7 +59,7 @@ quantum-color-forge/
 
 ## الترخيص
 
-جميع الحقوق محفوظة © 2023 Alqudimi Technology
+جميع الحقوق محفوظة © 2025 Alqudimi Technology
 
 ---
 
