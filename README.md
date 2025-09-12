@@ -65,3 +65,4 @@ quantum-color-forge/
 
 تم تطويره بشغف لإنشاء تجارب ألوان استثنائية 🎨
 
+[جرب الآن](https://alqudimi.github.io/QuantumColorForge/)
